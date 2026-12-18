@@ -1,5 +1,4 @@
-
-# Student Project Management System
+# ProjectSum
 
 A web-based application designed to manage and monitor student projects.
 
@@ -7,9 +6,9 @@ A web-based application designed to manage and monitor student projects.
 
 - Student Registration
 - Student Login
-- Project Dashboard (Coming Soon)
-- Add Project (Coming Soon)
-- Manage Projects (Coming Soon)
+- Student dashboard for tracking projects
+- Add, edit, and delete projects
+- Student profile management
 
 ## Technologies Used
 
