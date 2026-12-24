@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectSum | Supervisor Dashboard</title>
+
+<style>
+:root {
+    --bg: #f4f6fb;
+    --navy: #1e293b;
+    --blue: #2563eb;
+    --light-blue: #60a5fa;
+    --text: #1e293b;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --orange: #ea580c;
+    --red: #dc2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    padding: 24px 15px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    padding: 0 12px 30px;
+}
+
+.logo span {
+    color: var(--light-blue);
+}
+
+.sidebar-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 12px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin: 4px 0;
+    border-radius: 8px;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: .2s;
+    font-size: 14px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #334155;
+    color: white;
+}
+
+.nav-item.active {
+    border-left: 3px solid var(--light-blue);
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* MAIN */
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+}
+
+.topbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.topbar h3 {
+    font-size: 19px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-btn {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    position: relative;
+}
+
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.content {
+    padding: 30px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* BUTTONS */
+.btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-light {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-success {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* CARDS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 21px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15,23,42,.03);
+}
+
+.stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+.stat-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: #eff6ff;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.card-title h3 {
+    font-size: 16px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* TABLE */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    background: #f8fafc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-complete {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-pending {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.status-notstarted {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* PROGRESS */
+.progress-bar {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 10px;
+}
+
+.activity {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.activity-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--blue);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.activity p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.activity small {
+    color: var(--muted);
+}
+
+/* SEARCH AND FORMS */
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+input, select, textarea {
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    width: 100%;
+    font-size: 13px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.search-box {
+    max-width: 320px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* TEAM CARDS */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.team-card h3 {
+    margin-bottom: 8px;
+}
+
+.team-meta {
+    display: flex;
+    justify-content: space-between;
+    margin: 13px 0;
+    font-size: 13px;
+}
+
+.member-list {
+    display: flex;
+    margin: 15px 0;
+}
+
+.member-circle {
+    width: 31px;
+    height: 31px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 2px solid white;
+    margin-right: -6px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* CODE SPACE */
+.code-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.code-layout {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 12px;
+    min-height: 390px;
+}
+
+.file-panel {
+    background: #172033;
+    color: #cbd5e1;
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.file-panel h4 {
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.file-item {
+    padding: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.file-item:hover,
+.file-item.active {
+    background: #334155;
+    color: white;
+}
+
+.editor-panel {
+    background: #0f172a;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.editor-header {
+    background: #1e293b;
+    color: #cbd5e1;
+    padding: 11px 15px;
+    font-size: 12px;
+}
+
+#codeEditor {
+    width: 100%;
+    min-height: 330px;
+    resize: vertical;
+    border: none;
+    border-radius: 0;
+    background: #0f172a;
+    color: #dbeafe;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 18px;
+    outline: none;
+}
+
+.output {
+    background: #111827;
+    color: #86efac;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    min-height: 55px;
+    white-space: pre-wrap;
+}
+
+/* MESSAGES */
+.chat-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 15px;
+    min-height: 460px;
+}
+
+.chat-list {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.chat-contact {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.chat-contact:hover,
+.chat-contact.active {
+    background: #eff6ff;
+    border-radius: 7px;
+}
+
+.chat-window {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chat-header {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+
+.chat-body {
+    padding: 18px;
+    flex: 1;
+    min-height: 260px;
+    overflow-y: auto;
+}
+
+.message {
+    background: #eff6ff;
+    padding: 11px 13px;
+    border-radius: 10px;
+    max-width: 75%;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.message.mine {
+    background: #dbeafe;
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.55);
+    z-index: 50;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.close {
+    border: none;
+    background: transparent;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* NOTIFICATIONS */
+.notification {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.notification-icon {
+    width: 38px;
+    height: 38px;
+    background: #eff6ff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+.mobile-menu {
+    display: none;
+}
+
+@media(max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .grid-two {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .3s;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+    .mobile-menu {
+        display: inline-block;
+    }
+    .content {
+        padding: 18px;
+    }
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    .code-layout {
+        grid-template-columns: 1fr;
+    }
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+    .topbar {
+        padding: 0 15px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .full {
+        grid-column: auto;
+    }
+}
+
+@media(max-width: 430px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 13px;
+    }
+    .stat-card h2 {
+        font-size: 21px;
+    }
+    .top-actions .profile-name {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="logo">Project<span>Sum</span></div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+        <span class="nav-icon">▦</span> Dashboard
+    </div>
+
+    <div class="nav-item" onclick="showPage('teams',this)">
+        <span class="nav-icon">👥</span> My Teams
+    </div>
+
+    <div class="nav-item" onclick="showPage('projects',this)">
+        <span class="nav-icon">📁</span> Projects
+    </div>
+
+    <div class="nav-item" onclick="showPage('codespace',this)">
+        <span class="nav-icon">⌨</span> Code Space
+    </div>
+
+    <div class="nav-item" onclick="showPage('history',this)">
+        <span class="nav-icon">🕘</span> Code History
+    </div>
+
+    <div class="nav-item" onclick="showPage('reviews',this)">
+        <span class="nav-icon">✓</span> Code Reviews
+    </div>
+
+    <div class="sidebar-label">COMMUNICATION</div>
+
+    <div class="nav-item" onclick="showPage('messages',this)">
+        <span class="nav-icon">✉</span> Messages
+    </div>
+
+    <div class="nav-item" onclick="showPage('tasks',this)">
+        <span class="nav-icon">☑</span> Tasks & Milestones
+    </div>
+
+    <div class="nav-item" onclick="showPage('meetings',this)">
+        <span class="nav-icon">📅</span> Meetings
+    </div>
+
+    <div class="nav-item" onclick="showPage('documents',this)">
+        <span class="nav-icon">📄</span> Documents
+    </div>
+
+    <div class="sidebar-label">MANAGEMENT</div>
+
+    <div class="nav-item" onclick="showPage('notifications',this)">
+        <span class="nav-icon">🔔</span> Notifications
+    </div>
+
+    <div class="nav-item" onclick="showPage('reports',this)">
+        <span class="nav-icon">📊</span> Reports & Analytics
+    </div>
+
+    <div class="nav-item" onclick="showPage('profile',this)">
+        <span class="nav-icon">⚙</span> My Profile
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<header class="topbar">
+    <div style="display:flex;align-items:center;gap:15px">
+        <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
+        <h3 id="topTitle">Dashboard</h3>
+    </div>
+
+    <div class="top-actions">
+        <button class="icon-btn" onclick="showPageByName('notifications')">🔔</button>
+        <div class="profile-mini" onclick="showPageByName('profile')">
+            <div class="avatar" id="topAvatar">SG</div>
+            <div class="profile-name">
+                <b id="topName">Supervisor</b>
+                <div class="muted">Faculty Guide</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+    <div class="page-heading">
+        <div>
+            <h1>Welcome back, <span id="welcomeName">Supervisor</span>!</h1>
+            <p>Here's what's happening with your assigned teams today.</p>
+        </div>
+        <button class="btn btn-primary" onclick="showPageByName('teams')">View My Teams →</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="card stat-card">
+            <div><p>Assigned Teams</p><h2 id="totalTeams">4</h2></div>
+            <div class="stat-icon">👥</div>
+        </div>
+        <div class="card stat-card">
+            <div><p>Total Students</p><h2 id="totalStudents">16</h2></div>
+            <div class="stat-icon">🎓</div>
+        </div>
+        <div class="card stat-card">
+            <div><p>Active Projects</p><h2 id="activeProjects">3</h2></div>
+            <div class="stat-icon">📁</div>
+        </div>
+        <div class="card stat-card">
+            <div><p>Pending Reviews</p><h2 id="pendingReviews">2</h2></div>
+            <div class="stat-icon">📝</div>
+        </div>
+    </div>
+
+    <div class="grid-two">
+        <div class="card">
+            <div class="card-title">
+                <h3>Team Project Progress</h3>
+                <span class="muted">Overview</span>
+            </div>
+            <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Team</th><th>Project</th><th>Progress</th><th>Status</th></tr>
+                </thead>
+                <tbody id="dashboardTeams"></tbody>
+            </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <h3>Recent Activity</h3>
+                <span class="muted">Latest updates</span>
+            </div>
+            <div id="activityList">
+                <div class="activity">
+                    <div class="activity-dot"></div>
+                    <div><p><b>Team 101</b> submitted code for review.</p><small>Today, 10:30 AM</small></div>
+                </div>
+                <div class="activity">
+                    <div class="activity-dot"></div>
+                    <div><p><b>Team 102</b> updated project progress.</p><small>Yesterday</small></div>
+                </div>
+                <div class="activity">
+                    <div class="activity-dot"></div>
+                    <div><p><b>Team 103</b> uploaded project report.</p><small>Yesterday</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">
+            <h3>Upcoming Deadlines</h3>
+            <button class="btn btn-light" onclick="showPageByName('tasks')">View Tasks</button>
+        </div>
+        <div class="table-wrap">
+        <table>
+            <thead><tr><th>Team</th><th>Task</th><th>Deadline</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Team 101</td><td>Backend API Integration</td><td>28 Dec 2026</td><td><span class="status status-pending">Pending</span></td></tr>
+                <tr><td>Team 102</td><td>UI Design Review</td><td>30 Dec 2026</td><td><span class="status status-progress">In Progress</span></td></tr>
+                <tr><td>Team 103</td><td>Final Documentation</td><td>02 Jan 2027</td><td><span class="status status-notstarted">Not Started</span></td></tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<!-- TEAMS -->
+<section class="page" id="teams">
+    <div class="page-heading">
+        <div><h1>My Teams</h1><p>View and manage your assigned student teams.</p></div>
+    </div>
+
+    <div class="toolbar">
+        <input class="search-box" id="teamSearch" placeholder="Search by Team Number or Project..." oninput="renderTeams()">
+        <select style="max-width:180px" id="teamFilter" onchange="renderTeams()">
+            <option value="">All Status</option>
+            <option>Progress</option>
+            <option>Complete</option>
+            <option>Not Started</option>
+        </select>
+    </div>
+
+    <div class="team-grid" id="teamGrid"></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="projects">
+    <div class="page-heading">
+        <div><h1>Projects</h1><p>Project information and student submissions.</p></div>
+    </div>
+
+    <div class="toolbar">
+        <input class="search-box" placeholder="Search projects..." id="projectSearch" oninput="renderProjects()">
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr><th>Project</th><th>Team</th><th>Technology</th><th>Progress</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="projectTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- CODE SPACE -->
+<section class="page" id="codespace">
+    <div class="page-heading">
+        <div><h1>Code Space</h1><p>Inspect student code and test sample snippets.</p></div>
+    </div>
+
+    <div class="card">
+        <div class="code-toolbar">
+            <select style="max-width:220px" id="codeTeam">
+                <option>Team 101 - Smart Attendance</option>
+                <option>Team 102 - E-Commerce Platform</option>
+                <option>Team 103 - Hospital Management</option>
+                <option>Team 104 - Student Portal</option>
+            </select>
+            <select style="max-width:130px" id="codeLanguage">
+                <option>Java</option><option>Python</option><option>C++</option><option>JavaScript</option>
+            </select>
+            <button class="btn btn-primary" onclick="runSample()">▶ Run Sample</button>
+            <button class="btn btn-light" onclick="saveCode()">Save Draft</button>
+        </div>
+
+        <div class="code-layout">
+            <div class="file-panel">
+                <h4>📁 PROJECT FILES</h4>
+                <div class="file-item active" onclick="selectFile(this,'Main.java')">📄 Main.java</div>
+                <div class="file-item" onclick="selectFile(this,'Student.java')">📄 Student.java</div>
+                <div class="file-item" onclick="selectFile(this,'Database.java')">📄 Database.java</div>
+                <div class="file-item" onclick="selectFile(this,'README.md')">📄 README.md</div>
+            </div>
+
+            <div class="editor-panel">
+                <div class="editor-header" id="editorFile">Main.java — Preview Editor</div>
+                <textarea id="codeEditor" spellcheck="false">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Welcome to ProjectSum!");
+    }
+}</textarea>
+            </div>
+        </div>
+
+        <div class="output" id="codeOutput">Output console will appear here...</div>
+        <p class="muted" style="margin-top:12px">Demo editor only. Actual student repository access and secure code execution require backend and sandbox integration.</p>
+    </div>
+</section>
+
+<!-- CODE HISTORY -->
+<section class="page" id="history">
+    <div class="page-heading">
+        <div><h1>Code History</h1><p>Track code changes made by team members.</p></div>
+    </div>
+
+    <div class="toolbar">
+        <input class="search-box" placeholder="Search team or file..." id="historySearch" oninput="renderHistory()">
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+                <tr><th>Team</th><th>Student</th><th>File</th><th>Change</th><th>Commit Message</th><th>Date</th></tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- CODE REVIEWS -->
+<section class="page" id="reviews">
+    <div class="page-heading">
+        <div><h1>Code Reviews</h1><p>Review submitted code and provide feedback.</p></div>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead><tr><th>Team</th><th>Submitted By</th><th>File</th><th>Submission</th><th>Action</th></tr></thead>
+            <tbody id="reviewTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="page" id="messages">
+    <div class="page-heading">
+        <div><h1>Messages</h1><p>Communicate with your assigned teams.</p></div>
+    </div>
+
+    <div class="card chat-layout">
+        <div class="chat-list">
+            <h3 style="font-size:15px;padding:10px">Conversations</h3>
+            <div class="chat-contact active" onclick="selectChat('Team 101')">👥 Team 101</div>
+            <div class="chat-contact" onclick="selectChat('Team 102')">👥 Team 102</div>
+            <div class="chat-contact" onclick="selectChat('Team 103')">👥 Team 103</div>
+            <div class="chat-contact" onclick="selectChat('Team 104')">👥 Team 104</div>
+        </div>
+
+        <div class="chat-window">
+            <div class="chat-header" id="chatTitle">Team 101</div>
+            <div class="chat-body" id="chatBody">
+                <div class="message">Hello Sir, we have submitted our latest code for review.</div>
+                <div class="message mine">Please check the validation logic and update me.</div>
+            </div>
+            <div class="chat-input">
+                <input id="messageInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+                <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+    <div class="page-heading">
+        <div><h1>Tasks & Milestones</h1><p>Assign tasks and track project stages.</p></div>
+        <button class="btn btn-primary" onclick="openTaskModal()">+ Assign Task</button>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead><tr><th>Task</th><th>Team</th><th>Priority</th><th>Deadline</th><th>Status</th></tr></thead>
+            <tbody id="taskTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- MEETINGS -->
+<section class="page" id="meetings">
+    <div class="page-heading">
+        <div><h1>Meetings</h1><p>Schedule and manage team meetings.</p></div>
+        <button class="btn btn-primary" onclick="openMeetingModal()">+ Schedule Meeting</button>
+    </div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead><tr><th>Meeting</th><th>Team</th><th>Date</th><th>Time</th><th>Agenda</th></tr></thead>
+            <tbody id="meetingTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- DOCUMENTS -->
+<section class="page" id="documents">
+    <div class="page-heading">
+        <div><h1>Documents</h1><p>View project reports and submitted documents.</p></div>
+    </div>
+
+    <div class="card">
+        <div class="form-group">
+            <label>Filter by Team</label>
+            <select id="documentTeam" onchange="renderDocuments()">
+                <option value="">All Teams</option>
+                <option>Team 101</option><option>Team 102</option>
+                <option>Team 103</option><option>Team 104</option>
+            </select>
+        </div>
+        <div class="table-wrap">
+        <table>
+            <thead><tr><th>Document</th><th>Team</th><th>Type</th><th>Submitted</th><th>Action</th></tr></thead>
+            <tbody id="documentTable"></tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section class="page" id="notifications">
+    <div class="page-heading">
+        <div><h1>Notifications</h1><p>Recent updates from your assigned teams.</p></div>
+    </div>
+
+    <div class="card" id="notificationList">
+        <div class="notification"><div class="notification-icon">📝</div><div><b>New code submission</b><p class="muted">Team 101 submitted Main.java for review.</p><small class="muted">Today, 10:30 AM</small></div></div>
+        <div class="notification"><div class="notification-icon">💬</div><div><b>New message</b><p class="muted">Team 102 sent you a message.</p><small class="muted">Yesterday</small></div></div>
+        <div class="notification"><div class="notification-icon">📄</div><div><b>Document uploaded</b><p class="muted">Team 103 uploaded a project report.</p><small class="muted">Yesterday</small></div></div>
+    </div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="reports">
+    <div class="page-heading">
+        <div><h1>Reports & Analytics</h1><p>Monitor team performance and project completion.</p></div>
+        <button class="btn btn-primary" onclick="window.print()">Print Report</button>
+    </div>
+
+    <div class="stats-grid">
+        <div class="card"><p class="muted">Total Teams</p><h2>4</h2></div>
+        <div class="card"><p class="muted">Completed Projects</p><h2>1</h2></div>
+        <div class="card"><p class="muted">In Progress</p><h2>2</h2></div>
+        <div class="card"><p class="muted">Not Started</p><h2>1</h2></div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><h3>Team Performance</h3></div>
+        <div id="reportBars"></div>
+    </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+    <div class="page-heading">
+        <div><h1>My Profile</h1><p>Manage your supervisor information.</p></div>
+    </div>
+
+    <div class="card" style="max-width:700px">
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:25px">
+            <div class="avatar" style="width:65px;height:65px;font-size:22px" id="profileAvatar">SG</div>
+            <div><h3 id="profileDisplayName">Supervisor</h3><p class="muted">Faculty Guide</p></div>
+        </div>
+
+        <form id="profileForm">
+            <div class="form-grid">
+                <div class="form-group"><label>Full Name</label><input id="profileName" value="Supervisor"></div>
+                <div class="form-group"><label>Faculty ID</label><input id="facultyId" value="FAC-001"></div>
+                <div class="form-group"><label>Email</label><input id="profileEmail" type="email" value="supervisor@college.edu"></div>
+                <div class="form-group"><label>Department</label><input id="profileDepartment" value="Computer Science"></div>
+                <div class="form-group"><label>Designation</label><input id="profileDesignation" value="Assistant Professor"></div>
+                <div class="form-group"><label>Contact</label><input id="profileContact" placeholder="Enter contact number"></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Save Profile</button>
+        </form>
+    </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <div class="modal-header"><h3>Assign New Task</h3><button class="close" onclick="closeModal('taskModal')">×</button></div>
+        <form id="taskForm">
+            <div class="form-group"><label>Task Title</label><input id="taskTitle" required placeholder="Enter task title"></div>
+            <div class="form-group"><label>Assign Team</label>
+                <select id="taskTeam"><option>Team 101</option><option>Team 102</option><option>Team 103</option><option>Team 104</option></select>
+            </div>
+            <div class="form-group"><label>Priority</label>
+                <select id="taskPriority"><option>Low</option><option>Medium</option><option>High</option></select>
+            </div>
+            <div class="form-group"><label>Deadline</label><input type="date" id="taskDeadline" required></div>
+            <div class="form-group"><label>Description</label><textarea id="taskDescription" rows="3" placeholder="Task details..."></textarea></div>
+            <button class="btn btn-primary" type="submit">Assign Task</button>
+        </form>
+    </div>
+</div>
+
+<!-- MEETING MODAL -->
+<div class="modal" id="meetingModal">
+    <div class="modal-content">
+        <div class="modal-header"><h3>Schedule Meeting</h3><button class="close" onclick="closeModal('meetingModal')">×</button></div>
+        <form id="meetingForm">
+            <div class="form-group"><label>Meeting Title</label><input id="meetingTitle" required></div>
+            <div class="form-group"><label>Team</label>
+                <select id="meetingTeam"><option>Team 101</option><option>Team 102</option><option>Team 103</option><option>Team 104</option></select>
+            </div>
+            <div class="form-grid">
+                <div class="form-group"><label>Date</label><input type="date" id="meetingDate" required></div>
+                <div class="form-group"><label>Time</label><input type="time" id="meetingTime" required></div>
+            </div>
+            <div class="form-group"><label>Agenda</label><textarea id="meetingAgenda" rows="3"></textarea></div>
+            <button class="btn btn-primary" type="submit">Schedule Meeting</button>
+        </form>
+    </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal" id="reviewModal">
+    <div class="modal-content">
+        <div class="modal-header"><h3>Review Submission</h3><button class="close" onclick="closeModal('reviewModal')">×</button></div>
+        <form id="reviewForm">
+            <input type="hidden" id="reviewIndex">
+            <div class="form-group"><label>Review Status</label>
+                <select id="reviewStatus"><option>Approved</option><option>Changes Required</option><option>Rejected</option></select>
+            </div>
+            <div class="form-group"><label>Feedback</label><textarea id="reviewFeedback" rows="5" required placeholder="Explain mistakes and suggestions..."></textarea></div>
+            <button class="btn btn-primary" type="submit">Submit Review</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// DEMO DATA
+const teams = [
+    {number:"101",name:"Smart Attendance System",technology:"Java, MySQL",progress:75,status:"Progress",leader:"Rahul Sharma",members:["Rahul","Aman","Priya","Neha"]},
+    {number:"102",name:"E-Commerce Platform",technology:"MERN Stack",progress:55,status:"Progress",leader:"Aman Verma",members:["Aman","Rohit","Pooja","Karan"]},
+    {number:"103",name:"Hospital Management",technology:"Python, Django",progress:100,status:"Complete",leader:"Priya Singh",members:["Priya","Ravi","Ankit","Simran"]},
+    {number:"104",name:"Student Portal",technology:"HTML, CSS, JavaScript",progress:10,status:"Not Started",leader:"Neha Gupta",members:["Neha","Vikas","Riya","Mohit"]}
+];
+
+let historyData = [
+    {team:"101",student:"Rahul Sharma",file:"Main.java",change:"Updated login validation",commit:"Added input validation",date:"24 Dec 2026"},
+    {team:"102",student:"Aman Verma",file:"App.js",change:"Updated product component",commit:"",date:"23 Dec 2026"},
+    {team:"103",student:"Priya Singh",file:"models.py",change:"Added patient model",commit:"Added patient database model",date:"22 Dec 2026"}
+];
+
+let reviews = [
+    {team:"101",student:"Rahul Sharma",file:"Main.java",description:"Login validation code submitted",status:"Pending"},
+    {team:"102",student:"Aman Verma",file:"Product.js",description:"Product module submitted",status:"Pending"}
+];
+
+let tasks = [
+    {title:"Backend API Integration",team:"Team 101",priority:"High",deadline:"2026-12-28",status:"Pending"},
+    {title:"UI Design Review",team:"Team 102",priority:"Medium",deadline:"2026-12-30",status:"In Progress"},
+    {title:"Final Documentation",team:"Team 103",priority:"Low",deadline:"2027-01-02",status:"Not Started"}
+];
+
+let meetings = [
+    {title:"Weekly Project Review",team:"Team 101",date:"2026-12-27",time:"11:00",agenda:"Review backend progress"}
+];
+
+let documents = [
+    {name:"Project Synopsis.pdf",team:"Team 101",type:"PDF",date:"23 Dec 2026"},
+    {name:"Final Report.docx",team:"Team 103",type:"DOCX",date:"22 Dec 2026"},
+    {name:"UI Design.pptx",team:"Team 102",type:"PPTX",date:"21 Dec 2026"}
+];
+
+let currentChat = "Team 101";
+
+// NAVIGATION
+function showPage(page, element) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    if(element) element.classList.add("active");
+
+    const titles = {
+        dashboard:"Dashboard",teams:"My Teams",projects:"Projects",
+        codespace:"Code Space",history:"Code History",reviews:"Code Reviews",
+        messages:"Messages",tasks:"Tasks & Milestones",meetings:"Meetings",
+        documents:"Documents",notifications:"Notifications",
+        reports:"Reports & Analytics",profile:"My Profile"
+    };
+
+    document.getElementById("topTitle").textContent = titles[page];
+    document.getElementById("sidebar").classList.remove("open");
+
+    if(page === "teams") renderTeams();
+    if(page === "projects") renderProjects();
+    if(page === "history") renderHistory();
+    if(page === "reviews") renderReviews();
+    if(page === "tasks") renderTasks();
+    if(page === "meetings") renderMeetings();
+    if(page === "documents") renderDocuments();
+    if(page === "reports") renderReports();
+}
+
+function showPageByName(page) {
+    const nav = [...document.querySelectorAll(".nav-item")].find(n => n.getAttribute("onclick")?.includes("'" + page + "'"));
+    showPage(page,nav);
+}
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+// STATUS CLASS
+function statusClass(status) {
+    if(status === "Complete" || status === "Approved") return "status-complete";
+    if(status === "Progress" || status === "In Progress") return "status-progress";
+    if(status === "Pending" || status === "Changes Required") return "status-pending";
+    return "status-notstarted";
+}
+
+// DASHBOARD
+function renderDashboard() {
+    document.getElementById("dashboardTeams").innerHTML = teams.map(t => `
+        <tr>
+            <td>Team ${t.number}</td>
+            <td>${t.name}</td>
+            <td>
+                <b>${t.progress}%</b>
+                <div class="progress-bar"><div class="progress-fill" style="width:${t.progress}%"></div></div>
+            </td>
+            <td><span class="status ${statusClass(t.status)}">${t.status}</span></td>
+        </tr>
+    `).join("");
+
+    document.getElementById("totalTeams").textContent = teams.length;
+    document.getElementById("totalStudents").textContent = teams.reduce((sum,t)=>sum+t.members.length,0);
+    document.getElementById("activeProjects").textContent = teams.filter(t=>t.status==="Progress").length;
+    document.getElementById("pendingReviews").textContent = reviews.filter(r=>r.status==="Pending").length;
+}
+
+// TEAM CARDS
+function renderTeams() {
+    const search = document.getElementById("teamSearch").value.toLowerCase();
+    const filter = document.getElementById("teamFilter").value;
+
+    const filtered = teams.filter(t =>
+        (t.number.includes(search) || t.name.toLowerCase().includes(search)) &&
+        (!filter || t.status === filter)
+    );
+
+    document.getElementById("teamGrid").innerHTML = filtered.length ? filtered.map(t => `
+        <div class="card team-card">
+            <div class="card-title">
+                <h3>Team ${t.number}</h3>
+                <span class="status ${statusClass(t.status)}">${t.status}</span>
+            </div>
+            <h3>${t.name}</h3>
+            <p class="muted">${t.technology}</p>
+            <div class="team-meta"><span>Team Leader</span><b>${t.leader}</b></div>
+            <div class="team-meta"><span>Team Members</span><b>${t.members.length}</b></div>
+            <div class="member-list">${t.members.map(m=>`<div class="member-circle" title="${m}">${m[0]}</div>`).join("")}</div>
+            <div class="team-meta"><span>Project Progress</span><b>${t.progress}%</b></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${t.progress}%"></div></div>
+            <button class="btn btn-light" style="margin-top:18px" onclick="viewTeam('${t.number}')">View Team Details →</button>
+        </div>
+    `).join("") : `<div class="card empty">No matching teams found.</div>`;
+}
+
+function viewTeam(number) {
+    const t = teams.find(x=>x.number===number);
+    alert(
+        "TEAM DETAILS\n\nTeam Number: "+t.number+
+        "\nProject: "+t.name+
+        "\nTechnology: "+t.technology+
+        "\nTeam Leader: "+t.leader+
+        "\nMembers: "+t.members.join(", ")+
+        "\nProgress: "+t.progress+"%"
+    );
+}
+
+// PROJECTS
+function renderProjects() {
+    const search = document.getElementById("projectSearch").value.toLowerCase();
+    const filtered = teams.filter(t=>t.name.toLowerCase().includes(search) || t.number.includes(search));
+
+    document.getElementById("projectTable").innerHTML = filtered.map(t=>`
+        <tr>
+            <td><b>${t.name}</b></td>
+            <td>Team ${t.number}</td>
+            <td>${t.technology}</td>
+            <td>${t.progress}%</td>
+            <td><span class="status ${statusClass(t.status)}">${t.status}</span></td>
+            <td><button class="btn btn-light" onclick="viewTeam('${t.number}')">Details</button></td>
+        </tr>
+    `).join("");
+}
+
+// CODE HISTORY
+function renderHistory() {
+    const search = document.getElementById("historySearch").value.toLowerCase();
+    const filtered = historyData.filter(h=>
+        h.team.includes(search) || h.file.toLowerCase().includes(search) ||
+        h.student.toLowerCase().includes(search)
+    );
+
+    document.getElementById("historyTable").innerHTML = filtered.map(h=>`
+        <tr>
+            <td>Team ${h.team}</td>
+            <td>${h.student}</td>
+            <td>${h.file}</td>
+            <td>${h.change}</td>
+            <td>${h.commit || '<span class="muted">Not provided</span>'}</td>
+            <td>${h.date}</td>
+        </tr>
+    `).join("");
+}
+
+// CODE REVIEW
+function renderReviews() {
+    document.getElementById("reviewTable").innerHTML = reviews.map((r,i)=>`
+        <tr>
+            <td>Team ${r.team}</td>
+            <td>${r.student}</td>
+            <td>${r.file}</td>
+            <td>${r.description}</td>
+            <td>
+                ${r.status === "Pending"
+                    ? `<button class="btn btn-primary" onclick="openReview(${i})">Review</button>`
+                    : `<span class="status ${statusClass(r.status)}">${r.status}</span>`}
+            </td>
+        </tr>
+    `).join("");
+}
+
+function openReview(index) {
+    document.getElementById("reviewIndex").value = index;
+    document.getElementById("reviewModal").classList.add("show");
+}
+
+document.getElementById("reviewForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+    const index = Number(document.getElementById("reviewIndex").value);
+    reviews[index].status = document.getElementById("reviewStatus").value;
+    const feedback = document.getElementById("reviewFeedback").value;
+
+    historyData.unshift({
+        team:reviews[index].team,
+        student:"Supervisor",
+        file:reviews[index].file,
+        change:"Review feedback: "+feedback,
+        commit:"",
+        date:new Date().toLocaleDateString()
+    });
+
+    closeModal("reviewModal");
+    this.reset();
+    renderReviews();
+    renderDashboard();
+    alert("Review saved in this demo.");
+});
+
+// CODE EDITOR
+let currentFile = "Main.java";
+
+function selectFile(element,file) {
+    document.querySelectorAll(".file-item").forEach(f=>f.classList.remove("active"));
+    element.classList.add("active");
+    currentFile = file;
+    document.getElementById("editorFile").textContent = file+" — Preview Editor";
+    document.getElementById("codeOutput").textContent = "Selected file: "+file;
+}
+
+function runSample() {
+    const code = document.getElementById("codeEditor").value;
+    const language = document.getElementById("codeLanguage").value;
+
+    if(!code.trim()) {
+        document.getElementById("codeOutput").textContent = "Editor is empty.";
+        return;
+    }
+
+    document.getElementById("codeOutput").textContent =
+        "Demo mode: Code execution is not connected.\n"+
+        "Language: "+language+
+        "\nFile: "+currentFile+
+        "\nTo run real code, connect a secure execution sandbox.";
+}
+
+function saveCode() {
+    const code = document.getElementById("codeEditor").value;
+    localStorage.setItem("supervisorDraft_"+currentFile,code);
+    document.getElementById("codeOutput").textContent = "Draft saved locally for "+currentFile;
+}
+
+// MESSAGES
+function selectChat(team) {
+    currentChat = team;
+    document.getElementById("chatTitle").textContent = team;
+    document.querySelectorAll(".chat-contact").forEach(c=>c.classList.remove("active"));
+    event.currentTarget.classList.add("active");
+    document.getElementById("chatBody").innerHTML = `<div class="message">Welcome to ${team} discussion.</div>`;
+}
+
+function sendMessage() {
+    const input = document.getElementById("messageInput");
+    const value = input.value.trim();
+    if(!value) return;
+
+    const msg = document.createElement("div");
+    msg.className = "message mine";
+    msg.textContent = value;
+    document.getElementById("chatBody").appendChild(msg);
+    input.value = "";
+    document.getElementById("chatBody").scrollTop = document.getElementById("chatBody").scrollHeight;
+}
+
+// TASKS
+function openTaskModal() {
+    document.getElementById("taskModal").classList.add("show");
+}
+
+function renderTasks() {
+    document.getElementById("taskTable").innerHTML = tasks.map(t=>`
+        <tr>
+            <td><b>${t.title}</b></td>
+            <td>${t.team}</td>
+            <td>${t.priority}</td>
+            <td>${t.deadline}</td>
+            <td><span class="status ${statusClass(t.status)}">${t.status}</span></td>
+        </tr>
+    `).join("");
+}
+
+document.getElementById("taskForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+
+    tasks.push({
+        title:document.getElementById("taskTitle").value,
+        team:document.getElementById("taskTeam").value,
+        priority:document.getElementById("taskPriority").value,
+        deadline:document.getElementById("taskDeadline").value,
+        status:"Pending"
+    });
+
+    closeModal("taskModal");
+    this.reset();
+    renderTasks();
+    alert("Task assigned in this demo.");
+});
+
+// MEETINGS
+function openMeetingModal() {
+    document.getElementById("meetingModal").classList.add("show");
+}
+
+function renderMeetings() {
+    document.getElementById("meetingTable").innerHTML = meetings.map(m=>`
+        <tr>
+            <td><b>${m.title}</b></td>
+            <td>${m.team}</td>
+            <td>${m.date}</td>
+            <td>${m.time}</td>
+            <td>${m.agenda}</td>
+        </tr>
+    `).join("");
+}
+
+document.getElementById("meetingForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+
+    meetings.push({
+        title:document.getElementById("meetingTitle").value,
+        team:document.getElementById("meetingTeam").value,
+        date:document.getElementById("meetingDate").value,
+        time:document.getElementById("meetingTime").value,
+        agenda:document.getElementById("meetingAgenda").value
+    });
+
+    closeModal("meetingModal");
+    this.reset();
+    renderMeetings();
+    alert("Meeting scheduled in this demo.");
+});
+
+// DOCUMENTS
+function renderDocuments() {
+    const team = document.getElementById("documentTeam").value;
+    const filtered = documents.filter(d=>!team || d.team===team);
+
+    document.getElementById("documentTable").innerHTML = filtered.map(d=>`
+        <tr>
+            <td>📄 ${d.name}</td>
+            <td>${d.team}</td>
+            <td>${d.type}</td>
+            <td>${d.date}</td>
+            <td><button class="btn btn-light" onclick="alert('Document preview requires file storage integration.')">View</button></td>
+        </tr>
+    `).join("");
+}
+
+// PROFILE
+document.getElementById("profileForm").addEventListener("submit",function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("profileName").value.trim();
+    if(!name) return;
+
+    localStorage.setItem("supervisorName",name);
+    document.getElementById("topName").textContent = name;
+    document.getElementById("welcomeName").textContent = name;
+    document.getElementById("profileDisplayName").textContent = name;
+
+    const initials = name.split(" ").map(n=>n[0]).join("").substring(0,2).toUpperCase();
+    document.getElementById("topAvatar").textContent = initials;
+    document.getElementById("profileAvatar").textContent = initials;
+
+    alert("Profile updated locally.");
+});
+
+// REPORTS
+function renderReports() {
+    document.getElementById("reportBars").innerHTML = teams.map(t=>`
+        <div style="margin-bottom:20px">
+            <div class="team-meta"><b>Team ${t.number} - ${t.name}</b><b>${t.progress}%</b></div>
+            <div class="progress-bar" style="height:12px">
+                <div class="progress-fill" style="width:${t.progress}%"></div>
+            </div>
+        </div>
+    `).join("");
+}
+
+// MODALS
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+    modal.addEventListener("click",function(e) {
+        if(e.target===this) this.classList.remove("show");
+    });
+});
+
+// INITIALIZE
+const savedName = localStorage.getItem("supervisorName");
+if(savedName) {
+    document.getElementById("profileName").value = savedName;
+    document.getElementById("topName").textContent = savedName;
+    document.getElementById("welcomeName").textContent = savedName;
+    document.getElementById("profileDisplayName").textContent = savedName;
+    const initials = savedName.split(" ").map(n=>n[0]).join("").substring(0,2).toUpperCase();
+    document.getElementById("topAvatar").textContent = initials;
+    document.getElementById("profileAvatar").textContent = initials;
+}
+
+renderDashboard();
+renderTeams();
+renderProjects();
+renderHistory();
+renderReviews();
+renderTasks();
+renderMeetings();
+renderDocuments();
+renderReports();
+</script>
+
+</body>
+</html>
