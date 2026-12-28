@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProjectSum | Supervisor Dashboard</title>
+<title>ProjectSum | Admin Dashboard</title>
 
 <style>
 * {
@@ -18,74 +18,187 @@ body {
     color: #334155;
 }
 
-button, input, select {
-    font-family: inherit;
+button, input, select, textarea {
+    font: inherit;
 }
 
 button {
     cursor: pointer;
 }
 
-/* ================= NAVBAR ================= */
-
 .navbar {
-    min-height: 70px;
     background: #1e293b;
     color: white;
+    min-height: 68px;
     padding: 0 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .logo {
     font-size: 22px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .logo span {
     color: #60a5fa;
 }
 
-.nav-right {
+.nav-links {
     display: flex;
     align-items: center;
-    gap: 13px;
-    position: relative;
+    gap: 7px;
 }
 
-.supervisor-info {
-    text-align: right;
-}
-
-.supervisor-info strong {
-    display: block;
+.nav-links button {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    padding: 11px 13px;
+    border-radius: 6px;
     font-size: 14px;
 }
 
-.supervisor-info small {
-    color: #cbd5e1;
+.nav-links button:hover,
+.nav-links button.active {
+    background: #334155;
+    color: white;
 }
 
-.profile-trigger {
-    background: transparent;
-    border: none;
+.nav-right {
     display: flex;
     align-items: center;
+    gap: 17px;
 }
 
-.avatar {
-    width: 43px;
-    height: 43px;
+.notification-wrapper,
+.admin-profile {
+    position: relative;
+}
+
+.notification-btn {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    padding: 5px;
+}
+
+.notification-count {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    min-width: 17px;
+    height: 17px;
     border-radius: 50%;
-    background: #dbeafe;
-    color: #2563eb;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 2px;
+}
+
+.notification-panel {
+    display: none;
+    position: absolute;
+    top: 43px;
+    right: -40px;
+    width: 310px;
+    max-height: 390px;
+    overflow-y: auto;
+    background: white;
+    color: #334155;
+    box-shadow: 0 5px 20px #0002;
+    border-radius: 9px;
+    z-index: 20;
+}
+
+.notification-panel.show {
+    display: block;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-header h3 {
+    font-size: 15px;
+    color: #1e293b;
+}
+
+.notification-header button {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-size: 11px;
+}
+
+.notification-item {
+    padding: 13px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.notification-item.unread {
+    background: #eff6ff;
+}
+
+.notification-item small {
+    display: block;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+.no-notifications {
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.admin-name {
+    text-align: right;
+    font-size: 13px;
+}
+
+.admin-name small {
+    display: block;
+    color: #cbd5e1;
+    margin-top: 4px;
+}
+
+.avatar {
+    height: 42px;
+    width: 42px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    border: none;
     font-weight: bold;
     overflow: hidden;
-    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .avatar img {
@@ -94,20 +207,15 @@ button {
     object-fit: cover;
 }
 
-/* PROFILE DROPDOWN */
-
 .profile-menu {
     display: none;
     position: absolute;
     right: 0;
-    top: 55px;
-    width: 210px;
+    top: 50px;
     background: white;
-    color: #334155;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.15);
-    z-index: 20;
+    width: 160px;
+    box-shadow: 0 5px 18px #0002;
+    border-radius: 8px;
     overflow: hidden;
 }
 
@@ -116,125 +224,264 @@ button {
 }
 
 .profile-menu button {
-    width: 100%;
     border: none;
     background: white;
+    padding: 13px;
+    width: 100%;
     text-align: left;
-    padding: 14px 15px;
     color: #334155;
-    font-size: 14px;
 }
 
 .profile-menu button:hover {
     background: #f1f5f9;
 }
 
-.profile-menu .logout-option {
-    color: #dc2626;
+.logout {
+    color: #dc2626 !important;
 }
-
-.menu-divider {
-    border-top: 1px solid #e2e8f0;
-}
-
-/* ================= MAIN ================= */
 
 .main {
     max-width: 1300px;
+    padding: 32px 5%;
     margin: auto;
-    padding: 35px 5%;
 }
 
-.heading {
+.page-heading {
     margin-bottom: 25px;
 }
 
-.heading h2 {
-    color: #1e293b;
+.page-heading h1 {
     font-size: 26px;
+    color: #1e293b;
 }
 
-.heading p {
+.page-heading p {
     color: #64748b;
-    font-size: 14px;
     margin-top: 8px;
+    font-size: 14px;
 }
 
-/* ================= CARDS ================= */
-
-.search-card,
-.results-section,
-.details-section,
-.profile-section {
+.card {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
     border: 1px solid #edf0f5;
-    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    border-radius: 11px;
+    padding: 22px;
+    box-shadow: 0 2px 8px #00000008;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    color: #1e293b;
+    font-size: 18px;
+    margin-bottom: 17px;
+}
+
+/* DASHBOARD CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
     margin-bottom: 25px;
 }
 
-.search-card h3,
-.results-header h3 {
-    color: #1e293b;
-    margin-bottom: 18px;
-    font-size: 19px;
+.stat-card {
+    background: white;
+    padding: 27px 25px;
+    border-radius: 12px;
+    border: 1px solid #e8edf5;
+    cursor: pointer;
+    transition: 0.2s;
+    min-height: 150px;
 }
 
-/* ================= SEARCH ================= */
-
-.search-row {
-    display: flex;
-    gap: 12px;
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #00000012;
+    border-color: #93c5fd;
 }
 
-.search-row input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px;
-    border: 1px solid #dbe0e8;
-    border-radius: 7px;
-    outline: none;
+.stat-icon {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.stat-label {
     font-size: 14px;
+    color: #64748b;
 }
 
-.search-row input:focus,
-.filter-group select:focus,
-.profile-form input:focus {
-    border-color: #2563eb;
+.stat-card h2 {
+    font-size: 29px;
+    color: #1e293b;
+    margin-top: 14px;
 }
 
-.primary-btn,
-.search-btn,
-.view-btn {
-    background: #2563eb;
-    color: white;
+.btn {
     border: none;
     border-radius: 7px;
-    padding: 11px 18px;
+    padding: 10px 16px;
+    font-size: 13px;
 }
 
-.primary-btn:hover,
-.search-btn:hover,
-.view-btn:hover {
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.primary:hover {
     background: #1d4ed8;
 }
 
-/* ================= FILTERS ================= */
-
-.filter-heading {
-    margin: 23px 0 14px;
-    font-size: 14px;
-    font-weight: bold;
+.secondary {
+    background: #e2e8f0;
+    color: #334155;
 }
 
-.filters {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+.danger {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.small-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+.toolbar {
+    display: flex;
     gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
-.filter-group label {
+.toolbar input,
+.toolbar select,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 11px;
+    border: 1px solid #dbe0e8;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    min-width: 0;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.toolbar input:focus,
+.toolbar select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: #64748b;
+    background: #f8fafc;
+}
+
+td {
+    color: #334155;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.empty {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+    display: none;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* MODALS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0f172a88;
+    z-index: 30;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-header h3 {
+    color: #1e293b;
+}
+
+.close-btn {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group label {
     display: block;
     font-size: 12px;
     font-weight: bold;
@@ -242,277 +489,116 @@ button {
     color: #64748b;
 }
 
-.filter-group select {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
-    padding: 11px 9px;
-    border: 1px solid #dbe0e8;
-    border-radius: 7px;
-    background: white;
-    outline: none;
-    font-size: 13px;
 }
 
-.filter-actions {
-    margin-top: 16px;
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
     display: flex;
     justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
 }
 
-.filter-btn {
-    border: none;
-    background: #2563eb;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 7px;
+.detail-box {
+    background: #f8fafc;
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 14px;
 }
 
-.filter-btn.clear-mode {
-    background: #e2e8f0;
-    color: #334155;
+.detail-box h4 {
+    color: #1e293b;
+    margin-bottom: 13px;
 }
 
-/* ================= TEAM RESULTS ================= */
-
-.results-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-.result-count {
-    background: #eff6ff;
-    color: #2563eb;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.team-grid {
+.detail-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 17px;
-}
-
-.team-card {
-    border: 1px solid #e2e8f0;
-    padding: 20px;
-    border-radius: 10px;
-    transition: .2s;
-}
-
-.team-card:hover {
-    border-color: #93c5fd;
-    box-shadow: 0 4px 12px rgba(37,99,235,.08);
-}
-
-.team-card h4 {
-    color: #1e293b;
-    font-size: 17px;
-    margin-bottom: 8px;
-}
-
-.team-card p {
-    font-size: 13px;
-    color: #64748b;
-    margin: 7px 0;
-}
-
-.team-card strong {
-    color: #334155;
-}
-
-.view-btn {
-    margin-top: 15px;
-}
-
-.no-results {
-    text-align: center;
-    color: #64748b;
-    padding: 35px;
-    display: none;
-}
-
-/* ================= TEAM DETAILS ================= */
-
-.details-section {
-    display: none;
-}
-
-.details-section.show {
-    display: block;
-}
-
-.details-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-}
-
-.details-header h3 {
-    color: #1e293b;
-    font-size: 21px;
-}
-
-.back-btn,
-.secondary-btn {
-    border: none;
-    background: #e2e8f0;
-    color: #334155;
-    padding: 10px 15px;
-    border-radius: 7px;
-}
-
-.detail-card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
-    padding: 20px;
-    margin-bottom: 18px;
-}
-
-.detail-card h4 {
-    color: #1e293b;
-    font-size: 16px;
-    margin-bottom: 15px;
-}
-
-.team-meta {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: 15px;
 }
 
-.meta-item small {
+.detail-item small {
     display: block;
     color: #64748b;
     font-size: 12px;
     margin-bottom: 5px;
 }
 
-.meta-item strong {
+.detail-item strong {
     font-size: 14px;
-    color: #1e293b;
+    overflow-wrap: anywhere;
 }
 
-.table-wrapper {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 550px;
-}
-
-th, td {
-    padding: 13px;
-    text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 13px;
-}
-
-th {
-    background: #f1f5f9;
-    color: #64748b;
-}
-
-.leader-badge {
-    background: #dcfce7;
-    color: #15803d;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-}
-
-.tech-tag {
+.tag {
+    display: inline-block;
+    padding: 7px 10px;
     background: #eff6ff;
     color: #2563eb;
-    padding: 8px 12px;
     border-radius: 6px;
     font-size: 12px;
-    font-weight: bold;
+    margin: 3px;
 }
 
-.file-item {
+.file-row {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    align-items: center;
     padding: 12px;
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 7px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
+    gap: 10px;
     font-size: 13px;
-}
-
-.file-name {
     overflow-wrap: anywhere;
 }
 
-.file-type {
-    color: #64748b;
-    font-size: 11px;
-    white-space: nowrap;
+.member-manage-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
-/* ================= PROFILE PAGE ================= */
-
-.profile-section {
-    display: none;
-}
-
-.profile-section.show {
-    display: block;
-}
-
-.profile-heading {
+.section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
-.profile-heading h2 {
-    color: #1e293b;
-}
+/* PROFILE */
 
-.profile-top {
+.profile-photo-area {
     display: flex;
     align-items: center;
     gap: 20px;
-    padding: 20px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
 }
 
 .profile-photo {
-    height: 90px;
-    width: 90px;
+    width: 95px;
+    height: 95px;
     border-radius: 50%;
     background: #dbeafe;
     color: #2563eb;
     display: flex;
-    align-items: center;
     justify-content: center;
-    font-size: 26px;
+    align-items: center;
+    font-size: 30px;
     font-weight: bold;
     overflow: hidden;
 }
@@ -523,1764 +609,2177 @@ th {
     object-fit: cover;
 }
 
-.profile-top h3 {
-    color: #1e293b;
-    margin-bottom: 6px;
-}
-
-.profile-top p {
-    color: #64748b;
-    font-size: 13px;
-    margin-top: 4px;
-}
-
-.profile-info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.profile-info-item {
-    padding: 15px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-}
-
-.profile-info-item small {
-    display: block;
-    color: #64748b;
-    margin-bottom: 7px;
-    font-size: 12px;
-}
-
-.profile-info-item strong {
-    color: #1e293b;
-    font-size: 14px;
-}
-
 .profile-actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-top: 22px;
-}
-
-/* EDIT PROFILE FORM */
-
-.profile-form {
-    display: none;
-    margin-top: 22px;
-}
-
-.profile-form.show {
-    display: block;
-}
-
-.profile-form h3 {
-    margin-bottom: 15px;
-    color: #1e293b;
-}
-
-.profile-form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.profile-form label {
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
-    color: #64748b;
-    margin-bottom: 7px;
-}
-
-.profile-form input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #dbe0e8;
-    border-radius: 7px;
-    outline: none;
-}
-
-.profile-form input:disabled {
-    background: #f1f5f9;
-    color: #64748b;
-}
-
-.form-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-/* ================= LOGIN SCREEN ================= */
-
-.login-screen {
-    display: none;
-    min-height: 100vh;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: #f4f6fb;
-}
-
-.login-screen.show {
-    display: flex;
-}
-
-.login-card {
-    width: 100%;
-    max-width: 410px;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.08);
-}
-
-.login-card h2 {
-    color: #1e293b;
-    margin-bottom: 8px;
-}
-
-.login-card p {
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 22px;
-}
-
-.login-card label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-.login-card input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 17px;
-    border: 1px solid #dbe0e8;
-    border-radius: 7px;
-}
-
-.login-card button {
-    width: 100%;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
     color: #64748b;
     font-size: 13px;
+    padding: 25px;
 }
 
-.hidden {
-    display: none !important;
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:850px) {
-    .filters {
+@media(max-width:900px) {
+    .stats {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .team-grid {
-        grid-template-columns: 1fr;
+    .navbar {
+        flex-wrap: wrap;
+        padding: 13px 4%;
     }
 
-    .team-meta {
-        grid-template-columns: repeat(2, 1fr);
+    .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
     }
 }
 
 @media(max-width:550px) {
-    .navbar {
-        padding: 12px 4%;
-    }
-
     .main {
-        padding: 25px 4%;
+        padding: 24px 4%;
     }
 
-    .search-row {
-        flex-direction: column;
+    .stats {
+        gap: 10px;
     }
 
-    .search-btn {
-        width: 100%;
+    .stat-card {
+        padding: 17px;
+        min-height: 125px;
     }
 
-    .filters,
-    .team-meta,
-    .profile-info-grid,
-    .profile-form-grid {
-        grid-template-columns: 1fr;
+    .stat-card h2 {
+        font-size: 23px;
     }
 
-    .search-card,
-    .results-section,
-    .details-section,
-    .profile-section {
-        padding: 18px;
-    }
-
-    .supervisor-info {
+    .admin-name {
         display: none;
     }
 
-    .profile-top {
-        align-items: flex-start;
+    .form-grid,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .notification-panel {
+        right: -75px;
+        width: 285px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- ================= LOGIN SCREEN ================= -->
+<!-- NAVBAR -->
 
-<section class="login-screen" id="loginScreen">
+<nav class="navbar">
 
-    <div class="login-card">
+    <div class="logo">Project<span>Sum</span></div>
 
-        <h2>Project<span style="color:#2563eb">Sum</span></h2>
-        <p>Supervisor Login</p>
+    <div class="nav-links">
+        <button class="active" data-page="dashboard">Dashboard</button>
+        <button data-page="supervisors">Supervisors</button>
+        <button data-page="teams">Teams</button>
+        <button data-page="projects">Projects</button>
+        <button data-page="departments">Departments</button>
+    </div>
 
-        <form id="loginForm">
+    <div class="nav-right">
 
-            <label>Email Address</label>
-            <input type="email" id="loginEmail"
-                placeholder="Enter your email" required>
+        <div class="notification-wrapper">
 
-            <label>Password</label>
-            <input type="password" id="loginPassword"
-                placeholder="Enter your password" required>
-
-            <button class="primary-btn" type="submit">
-                Login
+            <button class="notification-btn" id="notificationBtn">
+                🔔
+                <span class="notification-count"
+                    id="notificationCount">0</span>
             </button>
 
-        </form>
+            <div class="notification-panel" id="notificationPanel">
 
-        <p style="margin-top:15px;margin-bottom:0">
-            Demo prototype: enter any valid email and password.
-        </p>
+                <div class="notification-header">
+                    <h3>Notifications</h3>
+                    <button id="markAllRead">Mark all as read</button>
+                </div>
+
+                <div id="notificationList"></div>
+
+            </div>
+
+        </div>
+
+        <div class="admin-profile">
+
+            <div class="admin-name">
+                <strong id="navbarAdminName">Admin</strong>
+                <small>Administrator</small>
+            </div>
+
+            <button class="avatar" id="avatarBtn">AD</button>
+
+            <div class="profile-menu" id="profileMenu">
+                <button id="viewProfileBtn">View Profile</button>
+                <button class="logout" id="logoutBtn">Logout</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="main">
+
+<!-- DASHBOARD -->
+
+<section class="page-section active" id="dashboard">
+
+    <div class="page-heading">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to ProjectSum Admin Panel.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card" data-open-page="supervisors">
+            <div class="stat-icon">👨‍🏫</div>
+            <div class="stat-label">Total Supervisors</div>
+            <h2 id="supervisorCount">0</h2>
+        </div>
+
+        <div class="stat-card" data-open-page="teams">
+            <div class="stat-icon">👥</div>
+            <div class="stat-label">Total Teams</div>
+            <h2 id="teamCount">0</h2>
+        </div>
+
+        <div class="stat-card" data-open-page="projects">
+            <div class="stat-icon">📁</div>
+            <div class="stat-label">Submitted Projects</div>
+            <h2 id="projectCount">0</h2>
+        </div>
+
+        <div class="stat-card" data-open-page="departments">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-label">Departments</div>
+            <h2 id="departmentCount">0</h2>
+        </div>
 
     </div>
 
 </section>
 
 
-<!-- ================= MAIN APPLICATION ================= -->
+<!-- SUPERVISORS -->
 
-<div id="app">
+<section class="page-section" id="supervisors">
 
-    <!-- NAVBAR -->
+    <div class="page-heading">
+        <h1>Supervisor Management</h1>
+        <p>Add, view, assign departments and remove supervisors.</p>
+    </div>
 
-    <nav class="navbar">
+    <div class="card">
 
-        <div class="logo">
-            Project<span>Sum</span>
-        </div>
+        <div class="section-header">
+            <h3>All Supervisors</h3>
 
-        <div class="nav-right">
-
-            <div class="supervisor-info">
-                <strong id="navSupervisorName">
-                    Supervisor Name
-                </strong>
-                <small>Supervisor</small>
-            </div>
-
-            <button class="profile-trigger" id="profileTrigger">
-                <div class="avatar" id="navAvatar">SP</div>
+            <button class="btn primary" id="addSupervisorBtn">
+                + Add Supervisor
             </button>
-
-            <div class="profile-menu" id="profileMenu">
-
-                <button id="viewProfileBtn">
-                    View Profile
-                </button>
-
-                <div class="menu-divider"></div>
-
-                <button class="logout-option" id="logoutBtn">
-                    Logout
-                </button>
-
-            </div>
-
         </div>
 
-    </nav>
+        <div class="toolbar">
+            <input type="text" id="supervisorSearch"
+                placeholder="Search by name, ID or email...">
+
+            <select id="supervisorDeptFilter">
+                <option value="">All Departments</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Supervisor ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="supervisorTable"></tbody>
+            </table>
+        </div>
+
+        <div class="empty" id="supervisorEmpty">
+            No supervisors found.
+        </div>
+
+    </div>
+
+</section>
 
 
-    <main class="main">
+<!-- TEAMS -->
 
-        <!-- ================= DASHBOARD ================= -->
+<section class="page-section" id="teams">
 
-        <div id="dashboardView">
+    <div class="page-heading">
+        <h1>Team Management</h1>
+        <p>Create teams, manage members and view team information.</p>
+    </div>
 
-            <div class="heading">
-                <h2>Supervisor Dashboard</h2>
-                <p>
-                    Search teams and review their project information.
+    <div class="card">
+
+        <div class="section-header">
+            <h3>All Teams</h3>
+
+            <button class="btn primary" id="createTeamBtn">
+                + Create Team
+            </button>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="teamSearch"
+                placeholder="Search team number or team name...">
+
+            <select id="teamDeptFilter">
+                <option value="">All Departments</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Team Number</th>
+                        <th>Team Name</th>
+                        <th>Team Leader</th>
+                        <th>Department</th>
+                        <th>Members</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="teamTable"></tbody>
+            </table>
+        </div>
+
+        <div class="empty" id="teamEmpty">
+            No teams found.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section class="page-section" id="projects">
+
+    <div class="page-heading">
+        <h1>Submitted Projects</h1>
+        <p>View project information and uploaded code files.</p>
+    </div>
+
+    <div class="card">
+
+        <h3>All Submitted Projects</h3>
+
+        <div class="toolbar">
+            <input type="text" id="projectSearch"
+                placeholder="Search project or team...">
+
+            <select id="projectStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="Complete">Complete</option>
+                <option value="Progress">Progress</option>
+                <option value="Not Started">Not Started</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Team</th>
+                        <th>Team Leader</th>
+                        <th>Status</th>
+                        <th>Technologies</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="projectTable"></tbody>
+            </table>
+        </div>
+
+        <div class="empty" id="projectEmpty">
+            No projects found.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DEPARTMENTS -->
+
+<section class="page-section" id="departments">
+
+    <div class="page-heading">
+        <h1>Departments</h1>
+        <p>View departments and their supervisor and team information.</p>
+    </div>
+
+    <div class="card">
+
+        <h3>Department Overview</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Supervisors</th>
+                        <th>Teams</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="departmentTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADMIN PROFILE -->
+
+<section class="page-section" id="adminProfile">
+
+    <div class="page-heading">
+        <h1>Admin Profile</h1>
+        <p>View and manage your administrator account information.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="section-header">
+            <h3>Personal Information</h3>
+
+            <button class="btn primary" id="editAdminBtn">
+                Edit Profile
+            </button>
+        </div>
+
+        <div class="profile-photo-area">
+
+            <div class="profile-photo" id="profilePhotoDisplay">
+                AD
+            </div>
+
+            <div>
+                <h3 id="profileDisplayName">Admin</h3>
+                <p style="color:#64748b;font-size:13px;margin-top:5px">
+                    Administrator
                 </p>
             </div>
 
+        </div>
 
-            <!-- SEARCH AND FILTER -->
+        <div class="detail-grid">
 
-            <section class="search-card">
+            <div class="detail-item">
+                <small>Full Name</small>
+                <strong id="profileName">Admin</strong>
+            </div>
 
-                <h3>Search Teams</h3>
+            <div class="detail-item">
+                <small>Email Address</small>
+                <strong id="profileEmail">admin@projectsum.com</strong>
+            </div>
 
-                <div class="search-row">
+            <div class="detail-item">
+                <small>Mobile Number</small>
+                <strong id="profileMobile">Not Added</strong>
+            </div>
 
-                    <input type="text" id="searchInput"
-                        placeholder="Enter Team Number or Team Name...">
+            <div class="detail-item">
+                <small>Designation</small>
+                <strong id="profileDesignation">Administrator</strong>
+            </div>
 
-                    <button class="search-btn" id="searchBtn">
-                        Search
-                    </button>
+            <div class="detail-item">
+                <small>Department</small>
+                <strong id="profileDepartment">Administration</strong>
+            </div>
 
-                </div>
-
-
-                <div class="filter-heading">
-                    Filter Teams
-                </div>
-
-
-                <div class="filters">
-
-                    <div class="filter-group">
-                        <label>Course</label>
-
-                        <select id="courseFilter">
-                            <option value="">All Courses</option>
-                            <option value="B.Tech">B.Tech</option>
-                            <option value="BCA">BCA</option>
-                            <option value="MCA">MCA</option>
-                            <option value="B.Sc">B.Sc</option>
-                        </select>
-                    </div>
-
-
-                    <div class="filter-group">
-                        <label>Branch</label>
-
-                        <select id="branchFilter">
-                            <option value="">All Branches</option>
-                            <option value="CSE">CSE</option>
-                            <option value="IT">IT</option>
-                            <option value="ECE">ECE</option>
-                            <option value="ME">ME</option>
-                        </select>
-                    </div>
-
-
-                    <div class="filter-group">
-                        <label>Year</label>
-
-                        <select id="yearFilter">
-                            <option value="">All Years</option>
-                            <option value="1st Year">1st Year</option>
-                            <option value="2nd Year">2nd Year</option>
-                            <option value="3rd Year">3rd Year</option>
-                            <option value="4th Year">4th Year</option>
-                        </select>
-                    </div>
-
-
-                    <div class="filter-group">
-                        <label>Semester</label>
-
-                        <select id="semesterFilter">
-                            <option value="">All Semesters</option>
-                            <option value="1">1st Semester</option>
-                            <option value="2">2nd Semester</option>
-                            <option value="3">3rd Semester</option>
-                            <option value="4">4th Semester</option>
-                            <option value="5">5th Semester</option>
-                            <option value="6">6th Semester</option>
-                            <option value="7">7th Semester</option>
-                            <option value="8">8th Semester</option>
-                        </select>
-                    </div>
-
-
-                    <div class="filter-group">
-                        <label>Section</label>
-
-                        <select id="sectionFilter">
-                            <option value="">All Sections</option>
-                            <option value="A">Section A</option>
-                            <option value="B">Section B</option>
-                            <option value="C">Section C</option>
-                            <option value="D">Section D</option>
-                        </select>
-                    </div>
-
-                </div>
-
-
-                <div class="filter-actions">
-
-                    <button class="filter-btn" id="filterBtn">
-                        Apply Filter
-                    </button>
-
-                </div>
-
-            </section>
-
-
-            <!-- TEAM RESULTS -->
-
-            <section class="results-section" id="resultsSection">
-
-                <div class="results-header">
-
-                    <h3>Assigned Teams</h3>
-
-                    <span class="result-count" id="resultCount">
-                        0 Teams
-                    </span>
-
-                </div>
-
-                <div class="team-grid" id="teamGrid"></div>
-
-                <div class="no-results" id="noResults">
-                    No matching teams found.
-                </div>
-
-            </section>
-
-
-            <!-- TEAM DETAILS -->
-
-            <section class="details-section" id="detailsSection">
-
-                <div class="details-header">
-
-                    <h3>Team Details</h3>
-
-                    <button class="back-btn" id="backBtn">
-                        ← Back to Teams
-                    </button>
-
-                </div>
-
-                <div id="teamDetailsContent"></div>
-
-            </section>
+            <div class="detail-item">
+                <small>Account Role</small>
+                <strong>Administrator</strong>
+            </div>
 
         </div>
 
+    </div>
 
-        <!-- ================= PROFILE PAGE ================= -->
+</section>
 
-        <section class="profile-section" id="profileSection">
+</main>
 
-            <div class="profile-heading">
 
-                <h2>Supervisor Profile</h2>
+<!-- ADD SUPERVISOR MODAL -->
 
-                <button class="back-btn" id="backDashboardBtn">
-                    ← Dashboard
+<div class="modal" id="supervisorModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Add New Supervisor</h3>
+            <button class="close-btn" data-close="supervisorModal">×</button>
+        </div>
+
+        <form id="supervisorForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Supervisor Name *</label>
+                    <input type="text" id="supName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Supervisor ID *</label>
+                    <input type="text" id="supId" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="supEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="supMobile">
+                </div>
+
+                <div class="form-group">
+                    <label>Department *</label>
+                    <select id="supDepartment" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input type="text" id="supDesignation"
+                        placeholder="Assistant Professor">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn secondary"
+                    data-close="supervisorModal">Cancel</button>
+
+                <button type="submit" class="btn primary">
+                    Add Supervisor
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- SUPERVISOR DETAILS -->
+
+<div class="modal" id="supervisorDetailModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Supervisor Details</h3>
+            <button class="close-btn"
+                data-close="supervisorDetailModal">×</button>
+        </div>
+
+        <div id="supervisorDetails"></div>
+
+    </div>
+
+</div>
+
+
+<!-- CREATE TEAM -->
+
+<div class="modal" id="teamModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Create New Team</h3>
+            <button class="close-btn" data-close="teamModal">×</button>
+        </div>
+
+        <form id="teamForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Team Number *</label>
+                    <input type="text" id="newTeamNo" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Team Name *</label>
+                    <input type="text" id="newTeamName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department *</label>
+                    <select id="newTeamDept" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Team Leader *</label>
+                    <input type="text" id="newTeamLeader" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Team Leader Section</label>
+                    <input type="text" id="newTeamSection">
+                </div>
+
+                <div class="form-group">
+                    <label>Course</label>
+                    <input type="text" id="newTeamCourse">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn secondary"
+                    data-close="teamModal">Cancel</button>
+
+                <button type="submit" class="btn primary">
+                    Create Team
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TEAM DETAILS -->
+
+<div class="modal" id="teamDetailModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Team Details</h3>
+            <button class="close-btn"
+                data-close="teamDetailModal">×</button>
+        </div>
+
+        <div id="teamDetails"></div>
+
+    </div>
+
+</div>
+
+
+<!-- MEMBER MANAGEMENT -->
+
+<div class="modal" id="memberModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Manage Team Members</h3>
+            <button class="close-btn"
+                data-close="memberModal">×</button>
+        </div>
+
+        <div id="memberManager"></div>
+
+        <form id="addMemberForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>New Member Name *</label>
+                    <input type="text" id="newMemberName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Branch</label>
+                    <input type="text" id="newMemberBranch">
+                </div>
+
+                <div class="form-group">
+                    <label>Section</label>
+                    <input type="text" id="newMemberSection">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn primary">
+                    + Add Member
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- PROJECT DETAILS -->
+
+<div class="modal" id="projectDetailModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Project Details</h3>
+            <button class="close-btn"
+                data-close="projectDetailModal">×</button>
+        </div>
+
+        <div id="projectDetails"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN PROFILE EDIT MODAL -->
+
+<div class="modal" id="adminEditModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Edit Admin Profile</h3>
+            <button class="close-btn"
+                data-close="adminEditModal">×</button>
+        </div>
+
+        <form id="adminEditForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Profile Photo</label>
+                    <input type="file" id="adminPhotoInput"
+                        accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="editAdminName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="editAdminEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="editAdminMobile">
+                </div>
+
+                <div class="form-group">
+                    <label>Designation</label>
+                    <input type="text" id="editAdminDesignation">
+                </div>
+
+                <div class="form-group full">
+                    <label>Department</label>
+                    <input type="text" id="editAdminDepartment">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" class="btn secondary"
+                    data-close="adminEditModal">Cancel</button>
+
+                <button type="submit" class="btn primary">
+                    Save Changes
                 </button>
 
             </div>
 
+        </form>
 
-            <div class="profile-top">
-
-                <div class="profile-photo" id="profilePhoto">
-                    SP
-                </div>
-
-                <div>
-                    <h3 id="profileDisplayName">
-                        Supervisor Name
-                    </h3>
-
-                    <p id="profileDisplayDesignation">
-                        Project Supervisor
-                    </p>
-
-                    <p id="profileDisplayDepartment">
-                        Computer Science
-                    </p>
-                </div>
-
-            </div>
-
-
-            <div class="profile-info-grid">
-
-                <div class="profile-info-item">
-                    <small>Supervisor ID</small>
-                    <strong id="profileId">SUP-001</strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Full Name</small>
-                    <strong id="profileName">Supervisor Name</strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Email Address</small>
-                    <strong id="profileEmail">
-                        supervisor@example.com
-                    </strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Mobile Number</small>
-                    <strong id="profileMobile">Not Added</strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Designation</small>
-                    <strong id="profileDesignation">
-                        Project Supervisor
-                    </strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Department</small>
-                    <strong id="profileDepartment">
-                        Computer Science
-                    </strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Institute</small>
-                    <strong id="profileInstitute">Not Added</strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Date of Joining</small>
-                    <strong id="profileJoining">Not Added</strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Account Status</small>
-                    <strong style="color:#15803d">Active</strong>
-                </div>
-
-                <div class="profile-info-item">
-                    <small>Account Role</small>
-                    <strong>Supervisor</strong>
-                </div>
-
-            </div>
-
-
-            <!-- EDIT BUTTON ONLY ON PROFILE PAGE -->
-
-            <div class="profile-actions">
-
-                <button class="primary-btn" id="editProfileBtn">
-                    Edit Profile
-                </button>
-
-            </div>
-
-
-            <!-- EDIT PROFILE FORM -->
-
-            <form class="profile-form" id="profileForm">
-
-                <h3>Edit Profile Information</h3>
-
-                <div class="profile-form-grid">
-
-                    <div>
-                        <label>Full Name</label>
-                        <input type="text" id="editName" required>
-                    </div>
-
-                    <div>
-                        <label>Email Address</label>
-                        <input type="email" id="editEmail" required>
-                    </div>
-
-                    <div>
-                        <label>Mobile Number</label>
-                        <input type="tel" id="editMobile">
-                    </div>
-
-                    <div>
-                        <label>Designation</label>
-                        <input type="text" id="editDesignation">
-                    </div>
-
-                    <div>
-                        <label>Department</label>
-                        <input type="text" id="editDepartment">
-                    </div>
-
-                    <div>
-                        <label>Institute Name</label>
-                        <input type="text" id="editInstitute">
-                    </div>
-
-                    <div>
-                        <label>Date of Joining</label>
-                        <input type="date" id="editJoining">
-                    </div>
-
-                    <div>
-                        <label>Profile Photo</label>
-                        <input type="file" id="editPhoto"
-                            accept="image/*">
-                    </div>
-
-                    <div>
-                        <label>Supervisor ID (Admin controlled)</label>
-                        <input type="text" id="editSupervisorId" disabled>
-                    </div>
-
-                </div>
-
-                <div class="form-actions">
-
-                    <button type="submit" class="primary-btn">
-                        Save Changes
-                    </button>
-
-                    <button type="button" class="secondary-btn"
-                        id="cancelProfileEdit">
-                        Cancel
-                    </button>
-
-                </div>
-
-            </form>
-
-        </section>
-
-    </main>
-
-
-    <footer>
-        © 2026 ProjectSum. All Rights Reserved.
-    </footer>
+    </div>
 
 </div>
 
 
 <script>
 
-// ======================================
-// SUPERVISOR PROFILE DATA
-// ======================================
+// =====================================
+// SAMPLE DATA
+// =====================================
 
-let supervisor = {
-    id: "SUP-001",
-    name: "Supervisor Name",
-    email: "supervisor@example.com",
+const departments = [
+    "Computer Science",
+    "Information Technology",
+    "Electronics",
+    "Mechanical"
+];
+
+let admin = {
+    name: "Admin",
+    email: "admin@projectsum.com",
     mobile: "",
-    designation: "Project Supervisor",
-    department: "Computer Science",
-    institute: "",
-    joining: "",
+    designation: "Administrator",
+    department: "Administration",
     photo: ""
 };
 
-
-// ======================================
-// DEMO TEAM DATA
-// ======================================
-
-const teams = [
-
+let supervisors = [
     {
-        teamNo: "TEAM-101",
-        teamName: "Code Warriors",
-        course: "B.Tech",
-        branch: "CSE",
-        year: "3rd Year",
-        semester: "6",
-        section: "A",
-        leader: "Rahul Sharma",
+        id: "SUP-001",
+        name: "Rahul Sharma",
+        email: "rahul@example.com",
+        mobile: "9876543210",
+        department: "Computer Science",
+        designation: "Assistant Professor"
+    },
+    {
+        id: "SUP-002",
+        name: "Priya Verma",
+        email: "priya@example.com",
+        mobile: "9876543211",
+        department: "Information Technology",
+        designation: "Associate Professor"
+    },
+    {
+        id: "SUP-003",
+        name: "Amit Kumar",
+        email: "amit@example.com",
+        mobile: "9876543212",
+        department: "Electronics",
+        designation: "Assistant Professor"
+    },
+    {
+        id: "SUP-004",
+        name: "Neeraj Singh",
+        email: "neeraj@example.com",
+        mobile: "9876543213",
+        department: "Mechanical",
+        designation: "Professor"
+    }
+];
 
+let teams = [
+    {
+        no: "TEAM-101",
+        name: "Code Warriors",
+        department: "Computer Science",
+        course: "B.Tech",
+        leader: "Ankit Sharma",
+        section: "A",
         members: [
             {
-                name: "Rahul Sharma",
+                name: "Ankit Sharma",
+                branch: "CSE",
                 section: "A",
-                branch: "CSE",
-                role: "Team Leader"
-            },
-            {
-                name: "Aman Verma",
-                section: "A",
-                branch: "CSE",
-                role: "Member"
-            },
-            {
-                name: "Priya Singh",
-                section: "B",
-                branch: "CSE",
-                role: "Member"
+                leader: true
             },
             {
                 name: "Rohit Kumar",
-                section: "A",
                 branch: "CSE",
-                role: "Member"
+                section: "A",
+                leader: false
+            },
+            {
+                name: "Priya Singh",
+                branch: "CSE",
+                section: "B",
+                leader: false
             }
-        ],
+        ]
+    },
+    {
+        no: "TEAM-102",
+        name: "Tech Innovators",
+        department: "Information Technology",
+        course: "B.Tech",
+        leader: "Neha Gupta",
+        section: "B",
+        members: [
+            {
+                name: "Neha Gupta",
+                branch: "IT",
+                section: "B",
+                leader: true
+            },
+            {
+                name: "Aman Verma",
+                branch: "IT",
+                section: "B",
+                leader: false
+            }
+        ]
+    }
+];
 
-        projectName: "Student Management System",
-
+let projects = [
+    {
+        id: "PRJ-001",
+        teamNo: "TEAM-101",
+        name: "Student Management System",
+        description:
+            "A web-based system to manage student records, attendance and academic information.",
         technologies: [
             "Java",
             "Spring Boot",
             "MySQL",
             "HTML",
-            "CSS",
-            "JavaScript"
+            "CSS"
         ],
-
+        status: "Complete",
         files: [
             "Student.java",
             "StudentController.java",
             "StudentService.java",
-            "application.properties",
             "index.html"
-        ]
-    },
-
-
-    {
-        teamNo: "TEAM-102",
-        teamName: "Tech Innovators",
-        course: "B.Tech",
-        branch: "IT",
-        year: "3rd Year",
-        semester: "6",
-        section: "B",
-        leader: "Ankit Gupta",
-
-        members: [
-            {
-                name: "Ankit Gupta",
-                section: "B",
-                branch: "IT",
-                role: "Team Leader"
-            },
-            {
-                name: "Neha Singh",
-                section: "B",
-                branch: "IT",
-                role: "Member"
-            },
-            {
-                name: "Vikas Yadav",
-                section: "C",
-                branch: "IT",
-                role: "Member"
-            }
         ],
-
-        projectName: "Online Learning Platform",
-
+        link: "https://github.com/example/student-management"
+    },
+    {
+        id: "PRJ-002",
+        teamNo: "TEAM-102",
+        name: "Online Learning Platform",
+        description:
+            "A platform where students can access courses and learning resources.",
         technologies: [
             "React",
             "Node.js",
             "MongoDB",
             "Express.js"
         ],
-
+        status: "Progress",
         files: [
             "App.jsx",
             "server.js",
-            "auth.js",
-            "database.js",
-            "style.css"
-        ]
-    },
-
-
-    {
-        teamNo: "TEAM-103",
-        teamName: "Future Developers",
-        course: "BCA",
-        branch: "CSE",
-        year: "2nd Year",
-        semester: "4",
-        section: "A",
-        leader: "Sneha Patel",
-
-        members: [
-            {
-                name: "Sneha Patel",
-                section: "A",
-                branch: "CSE",
-                role: "Team Leader"
-            },
-            {
-                name: "Mohit Jain",
-                section: "A",
-                branch: "CSE",
-                role: "Member"
-            },
-            {
-                name: "Karan Singh",
-                section: "B",
-                branch: "CSE",
-                role: "Member"
-            }
+            "database.js"
         ],
-
-        projectName: "Library Management System",
-
-        technologies: [
-            "Python",
-            "Django",
-            "SQLite",
-            "Bootstrap"
-        ],
-
-        files: [
-            "models.py",
-            "views.py",
-            "urls.py",
-            "settings.py"
-        ]
+        link: "https://github.com/example/online-learning"
     }
-
 ];
 
-
-// ======================================
-// ELEMENT REFERENCES
-// ======================================
-
-const searchInput =
-    document.getElementById("searchInput");
-
-const courseFilter =
-    document.getElementById("courseFilter");
-
-const branchFilter =
-    document.getElementById("branchFilter");
-
-const yearFilter =
-    document.getElementById("yearFilter");
-
-const semesterFilter =
-    document.getElementById("semesterFilter");
-
-const sectionFilter =
-    document.getElementById("sectionFilter");
-
-const teamGrid =
-    document.getElementById("teamGrid");
-
-const resultCount =
-    document.getElementById("resultCount");
-
-const noResults =
-    document.getElementById("noResults");
-
-const filterBtn =
-    document.getElementById("filterBtn");
-
-const detailsSection =
-    document.getElementById("detailsSection");
-
-const resultsSection =
-    document.getElementById("resultsSection");
-
-const teamDetailsContent =
-    document.getElementById("teamDetailsContent");
-
-let filtersApplied = false;
+let notifications = [];
+let activeTeamNo = null;
 
 
-// ======================================
-// SEARCH AND FILTER LOGIC
-// ======================================
+// =====================================
+// COMMON FUNCTIONS
+// =====================================
 
-function getFilteredTeams() {
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
 
-    const search =
-        searchInput.value.trim().toLowerCase();
+function getTeam(teamNo) {
+    return teams.find(team => team.no === teamNo);
+}
 
-    return teams.filter(team => {
+function openModal(id) {
+    document.getElementById(id).classList.add("show");
+}
 
-        const matchesSearch =
-            team.teamNo.toLowerCase().includes(search) ||
-            team.teamName.toLowerCase().includes(search);
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+}
 
-        const matchesCourse =
-            !courseFilter.value ||
-            team.course === courseFilter.value;
-
-        const matchesBranch =
-            !branchFilter.value ||
-            team.branch === branchFilter.value;
-
-        const matchesYear =
-            !yearFilter.value ||
-            team.year === yearFilter.value;
-
-        const matchesSemester =
-            !semesterFilter.value ||
-            team.semester === semesterFilter.value;
-
-        const matchesSection =
-            !sectionFilter.value ||
-            team.section === sectionFilter.value;
-
-        return matchesSearch &&
-            matchesCourse &&
-            matchesBranch &&
-            matchesYear &&
-            matchesSemester &&
-            matchesSection;
-
+document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+        closeModal(button.dataset.close);
     });
+});
+
+document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+});
+
+
+// =====================================
+// NAVIGATION
+// =====================================
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page-section")
+        .forEach(section => section.classList.remove("active"));
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".nav-links button")
+        .forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.page === pageId
+            );
+        });
+
+    document.getElementById("profileMenu").classList.remove("show");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    renderAll();
+}
+
+document.querySelectorAll(".nav-links button").forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+});
+
+
+// =====================================
+// CLICKABLE DASHBOARD CARDS
+// =====================================
+
+document.querySelectorAll("[data-open-page]").forEach(card => {
+
+    card.addEventListener("click", () => {
+        showPage(card.dataset.openPage);
+    });
+
+});
+
+
+// =====================================
+// ADMIN PROFILE MENU
+// =====================================
+
+document.getElementById("avatarBtn").addEventListener("click", () => {
+    document.getElementById("profileMenu").classList.toggle("show");
+});
+
+document.addEventListener("click", event => {
+
+    if (!event.target.closest(".admin-profile")) {
+        document.getElementById("profileMenu").classList.remove("show");
+    }
+
+});
+
+document.getElementById("viewProfileBtn").addEventListener("click", () => {
+    showPage("adminProfile");
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+
+    if (confirm("Are you sure you want to logout?")) {
+        alert("Demo logout. Real logout requires backend authentication.");
+    }
+
+});
+
+
+// =====================================
+// PROFILE DISPLAY AND EDIT
+// =====================================
+
+function getInitials(name) {
+
+    return name.trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(word => word[0])
+        .join("")
+        .toUpperCase() || "AD";
 
 }
 
+function renderAdminProfile() {
 
-// ======================================
-// RENDER TEAM CARDS
-// ======================================
+    const initials = getInitials(admin.name);
 
-function renderTeams(filteredTeams) {
+    document.getElementById("navbarAdminName").textContent = admin.name;
 
-    teamGrid.innerHTML = "";
+    document.getElementById("profileDisplayName").textContent = admin.name;
+    document.getElementById("profileName").textContent = admin.name;
+    document.getElementById("profileEmail").textContent = admin.email;
+    document.getElementById("profileMobile").textContent =
+        admin.mobile || "Not Added";
 
-    resultCount.textContent =
-        `${filteredTeams.length} Teams`;
+    document.getElementById("profileDesignation").textContent =
+        admin.designation || "Not Added";
 
-    noResults.style.display =
-        filteredTeams.length === 0 ? "block" : "none";
+    document.getElementById("profileDepartment").textContent =
+        admin.department || "Not Added";
 
-    filteredTeams.forEach(team => {
+    const avatar = document.getElementById("avatarBtn");
+    const photoDisplay = document.getElementById("profilePhotoDisplay");
 
-        const card = document.createElement("div");
+    if (admin.photo) {
 
-        card.className = "team-card";
+        avatar.innerHTML = `<img src="${admin.photo}" alt="Admin">`;
 
-        card.innerHTML = `
+        photoDisplay.innerHTML =
+            `<img src="${admin.photo}" alt="Admin profile photo">`;
 
-            <h4>${team.teamName}</h4>
+    } else {
 
-            <p>
-                <strong>Team Number:</strong>
-                ${team.teamNo}
-            </p>
+        avatar.textContent = initials;
+        photoDisplay.textContent = initials;
 
-            <p>
-                <strong>Course:</strong>
-                ${team.course}
-            </p>
+    }
 
-            <p>
-                <strong>Branch:</strong>
-                ${team.branch}
-            </p>
+}
 
-            <p>
-                <strong>Year:</strong>
-                ${team.year}
-            </p>
+document.getElementById("editAdminBtn").addEventListener("click", () => {
 
-            <p>
-                <strong>Section:</strong>
-                ${team.section}
-            </p>
+    document.getElementById("editAdminName").value = admin.name;
+    document.getElementById("editAdminEmail").value = admin.email;
+    document.getElementById("editAdminMobile").value = admin.mobile;
+    document.getElementById("editAdminDesignation").value =
+        admin.designation;
 
-            <p>
-                <strong>Team Leader:</strong>
-                ${team.leader}
-            </p>
+    document.getElementById("editAdminDepartment").value =
+        admin.department;
 
-            <p>
-                <strong>Project:</strong>
-                ${team.projectName}
-            </p>
+    document.getElementById("adminPhotoInput").value = "";
 
-            <button class="view-btn"
-                data-team="${team.teamNo}">
-                View Team Details
-            </button>
+    openModal("adminEditModal");
 
+});
+
+document.getElementById("adminEditForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const photoInput =
+            document.getElementById("adminPhotoInput");
+
+        function saveProfile(photo) {
+
+            admin.name =
+                document.getElementById("editAdminName").value.trim();
+
+            admin.email =
+                document.getElementById("editAdminEmail").value.trim();
+
+            admin.mobile =
+                document.getElementById("editAdminMobile").value.trim();
+
+            admin.designation =
+                document.getElementById("editAdminDesignation").value.trim();
+
+            admin.department =
+                document.getElementById("editAdminDepartment").value.trim();
+
+            if (photo !== undefined) {
+                admin.photo = photo;
+            }
+
+            renderAdminProfile();
+            closeModal("adminEditModal");
+
+            addNotification(
+                "Admin profile updated successfully.",
+                "Profile"
+            );
+
+            alert("Profile updated successfully!");
+
+        }
+
+        const file = photoInput.files[0];
+
+        if (file) {
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select a valid image.");
+                return;
+            }
+
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Profile image must be less than 2 MB.");
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = () => saveProfile(reader.result);
+
+            reader.readAsDataURL(file);
+
+        } else {
+
+            saveProfile();
+
+        }
+
+    });
+
+
+// =====================================
+// NOTIFICATIONS
+// =====================================
+
+function addNotification(message, category) {
+
+    notifications.unshift({
+
+        id: Date.now() + Math.random(),
+        message,
+        category,
+        time: new Date().toLocaleString(),
+        read: false
+
+    });
+
+    renderNotifications();
+
+}
+
+function renderNotifications() {
+
+    const list = document.getElementById("notificationList");
+
+    const unread = notifications.filter(item => !item.read).length;
+
+    document.getElementById("notificationCount").textContent = unread;
+
+    if (unread === 0) {
+        document.getElementById("notificationCount").style.display = "none";
+    } else {
+        document.getElementById("notificationCount").style.display = "flex";
+    }
+
+    if (notifications.length === 0) {
+
+        list.innerHTML = `
+            <div class="no-notifications">
+                No notifications yet.
+            </div>
         `;
 
-        teamGrid.appendChild(card);
+        return;
 
-    });
-
-}
-
-
-// ======================================
-// APPLY FILTER
-// ======================================
-
-function applyFilters() {
-
-    filtersApplied = true;
-
-    renderTeams(getFilteredTeams());
-
-    filterBtn.textContent = "Clear Filter";
-
-    filterBtn.classList.add("clear-mode");
-
-}
-
-
-// ======================================
-// CLEAR FILTER
-// ======================================
-
-function clearFilters() {
-
-    courseFilter.value = "";
-    branchFilter.value = "";
-    yearFilter.value = "";
-    semesterFilter.value = "";
-    sectionFilter.value = "";
-
-    searchInput.value = "";
-
-    filtersApplied = false;
-
-    filterBtn.textContent = "Apply Filter";
-
-    filterBtn.classList.remove("clear-mode");
-
-    renderTeams(teams);
-
-}
-
-
-// ======================================
-// FILTER BUTTON EVENT
-// ======================================
-
-filterBtn.addEventListener("click", () => {
-
-    if (filtersApplied) {
-        clearFilters();
-    } else {
-        applyFilters();
     }
 
-});
+    list.innerHTML = notifications.map(item => `
 
+        <div class="notification-item ${item.read ? "" : "unread"}">
 
-// ======================================
-// FILTER CHANGE EVENT
-// ======================================
+            <strong>${escapeHTML(item.category)}</strong>
 
-const filterInputs = [
-    courseFilter,
-    branchFilter,
-    yearFilter,
-    semesterFilter,
-    sectionFilter
-];
+            <div>${escapeHTML(item.message)}</div>
 
-filterInputs.forEach(filter => {
+            <small>${escapeHTML(item.time)}</small>
 
-    filter.addEventListener("change", () => {
+        </div>
 
-        // Filter change hone par button reset hoga
-        filtersApplied = false;
+    `).join("");
 
-        filterBtn.textContent = "Apply Filter";
+}
 
-        filterBtn.classList.remove("clear-mode");
-
-    });
-
-});
-
-// ======================================
-// SEARCH BUTTON
-// ======================================
-
-document.getElementById("searchBtn")
+document.getElementById("notificationBtn")
     .addEventListener("click", () => {
 
-        renderTeams(getFilteredTeams());
+        const panel =
+            document.getElementById("notificationPanel");
+
+        panel.classList.toggle("show");
+
+        if (panel.classList.contains("show")) {
+
+            notifications.forEach(item => {
+                item.read = true;
+            });
+
+            renderNotifications();
+
+        }
 
     });
 
+document.getElementById("markAllRead")
+    .addEventListener("click", () => {
 
-searchInput.addEventListener("keydown", event => {
+        notifications.forEach(item => {
+            item.read = true;
+        });
 
-    if (event.key === "Enter") {
-        renderTeams(getFilteredTeams());
+        renderNotifications();
+
+    });
+
+document.addEventListener("click", event => {
+
+    if (!event.target.closest(".notification-wrapper")) {
+
+        document.getElementById("notificationPanel")
+            .classList.remove("show");
+
     }
 
 });
 
 
-// ======================================
-// OPEN TEAM DETAILS
-// ======================================
+// =====================================
+// DEPARTMENT DROPDOWNS
+// =====================================
 
-teamGrid.addEventListener("click", event => {
+function populateDepartmentDropdowns() {
 
-    const button =
-        event.target.closest(".view-btn");
+    const ids = [
+        "supervisorDeptFilter",
+        "teamDeptFilter",
+        "supDepartment",
+        "newTeamDept"
+    ];
 
-    if (!button) return;
+    ids.forEach(id => {
 
-    const team = teams.find(item =>
-        item.teamNo === button.dataset.team
-    );
+        const select = document.getElementById(id);
+        const previous = select.value;
 
-    if (team) {
-        showTeamDetails(team);
-    }
+        select.innerHTML = "";
+
+        if (id === "supervisorDeptFilter" ||
+            id === "teamDeptFilter") {
+
+            select.innerHTML =
+                '<option value="">All Departments</option>';
+
+        }
+
+        departments.forEach(department => {
+
+            const option = document.createElement("option");
+
+            option.value = department;
+            option.textContent = department;
+
+            select.appendChild(option);
+
+        });
+
+        if (departments.includes(previous)) {
+            select.value = previous;
+        }
+
+    });
+
+}
+
+
+// =====================================
+// DASHBOARD COUNTS
+// =====================================
+
+function renderStats() {
+
+    document.getElementById("supervisorCount").textContent =
+        supervisors.length;
+
+    document.getElementById("teamCount").textContent =
+        teams.length;
+
+    document.getElementById("projectCount").textContent =
+        projects.length;
+
+    document.getElementById("departmentCount").textContent =
+        departments.length;
+
+}
+
+
+// =====================================
+// SUPERVISOR MANAGEMENT
+// =====================================
+
+function renderSupervisors() {
+
+    const search = document.getElementById("supervisorSearch")
+        .value.toLowerCase();
+
+    const department =
+        document.getElementById("supervisorDeptFilter").value;
+
+    const filtered = supervisors.filter(supervisor => {
+
+        const matchesSearch =
+            supervisor.name.toLowerCase().includes(search) ||
+            supervisor.id.toLowerCase().includes(search) ||
+            supervisor.email.toLowerCase().includes(search);
+
+        const matchesDepartment =
+            !department || supervisor.department === department;
+
+        return matchesSearch && matchesDepartment;
+
+    });
+
+    document.getElementById("supervisorTable").innerHTML =
+        filtered.map(supervisor => `
+
+            <tr>
+
+                <td>${escapeHTML(supervisor.id)}</td>
+                <td>${escapeHTML(supervisor.name)}</td>
+                <td>${escapeHTML(supervisor.email)}</td>
+                <td>${escapeHTML(supervisor.department)}</td>
+
+                <td>
+                    <div class="actions">
+
+                        <button class="btn primary small-btn"
+                            onclick="viewSupervisor('${supervisor.id}')">
+                            View
+                        </button>
+
+                        <button class="btn danger small-btn"
+                            onclick="removeSupervisor('${supervisor.id}')">
+                            Remove
+                        </button>
+
+                    </div>
+                </td>
+
+            </tr>
+
+        `).join("");
+
+    document.getElementById("supervisorEmpty").style.display =
+        filtered.length ? "none" : "block";
+
+}
+
+document.getElementById("supervisorSearch")
+    .addEventListener("input", renderSupervisors);
+
+document.getElementById("supervisorDeptFilter")
+    .addEventListener("change", renderSupervisors);
+
+document.getElementById("addSupervisorBtn").addEventListener("click", () => {
+
+    document.getElementById("supervisorForm").reset();
+
+    openModal("supervisorModal");
 
 });
 
+document.getElementById("supervisorForm")
+    .addEventListener("submit", event => {
 
-function showTeamDetails(team) {
+        event.preventDefault();
 
-    const membersHTML = team.members.map(member => `
+        const id = document.getElementById("supId")
+            .value.trim().toUpperCase();
+
+        const email = document.getElementById("supEmail")
+            .value.trim().toLowerCase();
+
+        if (supervisors.some(item =>
+            item.id.toLowerCase() === id.toLowerCase())) {
+
+            alert("Supervisor ID already exists.");
+            return;
+
+        }
+
+        if (supervisors.some(item =>
+            item.email.toLowerCase() === email)) {
+
+            alert("Email already exists.");
+            return;
+
+        }
+
+        const name = document.getElementById("supName").value.trim();
+
+        supervisors.push({
+
+            id,
+            name,
+            email,
+            mobile: document.getElementById("supMobile").value.trim(),
+            department: document.getElementById("supDepartment").value,
+            designation: document.getElementById("supDesignation").value.trim()
+
+        });
+
+        closeModal("supervisorModal");
+
+        addNotification(
+            "New supervisor " + name + " has been added.",
+            "Supervisor Management"
+        );
+
+        renderAll();
+
+        alert("Supervisor added successfully!");
+
+    });
+
+function viewSupervisor(id) {
+
+    const supervisor = supervisors.find(item => item.id === id);
+
+    if (!supervisor) return;
+
+    document.getElementById("supervisorDetails").innerHTML = `
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <small>Supervisor ID</small>
+                <strong>${escapeHTML(supervisor.id)}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Full Name</small>
+                <strong>${escapeHTML(supervisor.name)}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Email</small>
+                <strong>${escapeHTML(supervisor.email)}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Mobile</small>
+                <strong>${escapeHTML(supervisor.mobile || "Not Added")}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Department</small>
+                <strong>${escapeHTML(supervisor.department)}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Designation</small>
+                <strong>${escapeHTML(supervisor.designation || "Not Added")}</strong>
+            </div>
+
+        </div>
+
+    `;
+
+    openModal("supervisorDetailModal");
+
+}
+
+function removeSupervisor(id) {
+
+    const supervisor = supervisors.find(item => item.id === id);
+
+    if (!supervisor) return;
+
+    if (confirm("Remove supervisor " + supervisor.name + "?")) {
+
+        supervisors = supervisors.filter(item => item.id !== id);
+
+        addNotification(
+            "Supervisor " + supervisor.name + " has been removed.",
+            "Supervisor Management"
+        );
+
+        renderAll();
+
+    }
+
+}
+
+
+// =====================================
+// TEAM MANAGEMENT
+// =====================================
+
+function renderTeams() {
+
+    const search = document.getElementById("teamSearch")
+        .value.toLowerCase();
+
+    const department = document.getElementById("teamDeptFilter").value;
+
+    const filtered = teams.filter(team => {
+
+        const matchesSearch =
+            team.no.toLowerCase().includes(search) ||
+            team.name.toLowerCase().includes(search);
+
+        const matchesDepartment =
+            !department || team.department === department;
+
+        return matchesSearch && matchesDepartment;
+
+    });
+
+    document.getElementById("teamTable").innerHTML =
+        filtered.map(team => `
+
+            <tr>
+
+                <td>${escapeHTML(team.no)}</td>
+                <td>${escapeHTML(team.name)}</td>
+                <td>${escapeHTML(team.leader)}</td>
+                <td>${escapeHTML(team.department)}</td>
+                <td>${team.members.length}</td>
+
+                <td>
+                    <div class="actions">
+
+                        <button class="btn primary small-btn"
+                            onclick="viewTeam('${team.no}')">
+                            View
+                        </button>
+
+                        <button class="btn secondary small-btn"
+                            onclick="manageMembers('${team.no}')">
+                            Members
+                        </button>
+
+                        <button class="btn danger small-btn"
+                            onclick="removeTeam('${team.no}')">
+                            Remove
+                        </button>
+
+                    </div>
+                </td>
+
+            </tr>
+
+        `).join("");
+
+    document.getElementById("teamEmpty").style.display =
+        filtered.length ? "none" : "block";
+
+}
+
+document.getElementById("teamSearch")
+    .addEventListener("input", renderTeams);
+
+document.getElementById("teamDeptFilter")
+    .addEventListener("change", renderTeams);
+
+document.getElementById("createTeamBtn").addEventListener("click", () => {
+
+    document.getElementById("teamForm").reset();
+
+    openModal("teamModal");
+
+});
+
+document.getElementById("teamForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const no = document.getElementById("newTeamNo")
+            .value.trim().toUpperCase();
+
+        if (teams.some(team => team.no.toLowerCase() === no.toLowerCase())) {
+
+            alert("Team number already exists.");
+            return;
+
+        }
+
+        const leader = document.getElementById("newTeamLeader")
+            .value.trim();
+
+        const name = document.getElementById("newTeamName")
+            .value.trim();
+
+        teams.push({
+
+            no,
+            name,
+            department: document.getElementById("newTeamDept").value,
+            course: document.getElementById("newTeamCourse").value.trim(),
+            leader,
+            section: document.getElementById("newTeamSection").value.trim(),
+
+            members: [
+                {
+                    name: leader,
+                    branch: "",
+                    section: document.getElementById("newTeamSection").value.trim(),
+                    leader: true
+                }
+            ]
+
+        });
+
+        closeModal("teamModal");
+
+        addNotification(
+            "New team " + name + " has been created.",
+            "Team Management"
+        );
+
+        renderAll();
+
+        alert("Team created successfully!");
+
+    });
+
+function viewTeam(teamNo) {
+
+    const team = getTeam(teamNo);
+
+    if (!team) return;
+
+    const memberRows = team.members.map(member => `
 
         <tr>
-
-            <td>
-                ${member.name}
-
-                ${
-                    member.role === "Team Leader"
-                    ? '<span class="leader-badge">Leader</span>'
-                    : ''
-                }
-            </td>
-
-            <td>${member.branch}</td>
-
-            <td>${member.section}</td>
-
-            <td>${member.role}</td>
-
+            <td>${escapeHTML(member.name)}</td>
+            <td>${escapeHTML(member.branch || "Not Added")}</td>
+            <td>${escapeHTML(member.section || "Not Added")}</td>
+            <td>${member.leader ? "Team Leader" : "Member"}</td>
         </tr>
 
     `).join("");
 
+    document.getElementById("teamDetails").innerHTML = `
 
-    const technologiesHTML =
-        team.technologies.map(technology => `
-
-            <span class="tech-tag">
-                ${technology}
-            </span>
-
-        `).join("");
-
-
-    const filesHTML =
-        team.files.map(file => `
-
-            <div class="file-item">
-
-                <span class="file-name">
-                    📄 ${file}
-                </span>
-
-                <span class="file-type">
-                    ${file.split(".").pop().toUpperCase()} File
-                </span>
-
-            </div>
-
-        `).join("");
-
-
-    teamDetailsContent.innerHTML = `
-
-        <div class="detail-card">
+        <div class="detail-box">
 
             <h4>Team Information</h4>
 
-            <div class="team-meta">
+            <div class="detail-grid">
 
-                <div class="meta-item">
+                <div class="detail-item">
                     <small>Team Number</small>
-                    <strong>${team.teamNo}</strong>
+                    <strong>${escapeHTML(team.no)}</strong>
                 </div>
 
-                <div class="meta-item">
+                <div class="detail-item">
                     <small>Team Name</small>
-                    <strong>${team.teamName}</strong>
+                    <strong>${escapeHTML(team.name)}</strong>
                 </div>
 
-                <div class="meta-item">
-                    <small>Team Leader</small>
-                    <strong>${team.leader}</strong>
+                <div class="detail-item">
+                    <small>Department</small>
+                    <strong>${escapeHTML(team.department)}</strong>
                 </div>
 
-                <div class="meta-item">
+                <div class="detail-item">
                     <small>Course</small>
-                    <strong>${team.course}</strong>
+                    <strong>${escapeHTML(team.course || "Not Added")}</strong>
                 </div>
 
-                <div class="meta-item">
-                    <small>Branch</small>
-                    <strong>${team.branch}</strong>
+                <div class="detail-item">
+                    <small>Team Leader</small>
+                    <strong>${escapeHTML(team.leader)}</strong>
                 </div>
 
-                <div class="meta-item">
-                    <small>Year</small>
-                    <strong>${team.year}</strong>
-                </div>
-
-                <div class="meta-item">
-                    <small>Semester</small>
-                    <strong>${team.semester}</strong>
-                </div>
-
-                <div class="meta-item">
-                    <small>Section</small>
-                    <strong>${team.section}</strong>
+                <div class="detail-item">
+                    <small>Total Members</small>
+                    <strong>${team.members.length}</strong>
                 </div>
 
             </div>
 
         </div>
 
+        <div class="detail-box">
 
-        <div class="detail-card">
+            <h4>Team Members</h4>
 
-            <h4>Team Members (${team.members.length})</h4>
-
-            <div class="table-wrapper">
-
+            <div class="table-wrap">
                 <table>
-
                     <thead>
                         <tr>
-                            <th>Student Name</th>
+                            <th>Name</th>
                             <th>Branch</th>
                             <th>Section</th>
                             <th>Role</th>
                         </tr>
                     </thead>
 
-                    <tbody>
-                        ${membersHTML}
-                    </tbody>
-
+                    <tbody>${memberRows}</tbody>
                 </table>
-
             </div>
-
-        </div>
-
-
-        <div class="detail-card">
-
-            <h4>Project Information</h4>
-
-            <div class="meta-item">
-                <small>Project Name</small>
-                <strong>${team.projectName}</strong>
-            </div>
-
-        </div>
-
-
-        <div class="detail-card">
-
-            <h4>Technologies Used</h4>
-
-            <div class="tech-list">
-                ${technologiesHTML}
-            </div>
-
-        </div>
-
-
-        <div class="detail-card">
-
-            <h4>Uploaded Code Files (${team.files.length})</h4>
-
-            ${
-                team.files.length
-                ? filesHTML
-                : '<p>No code files uploaded yet.</p>'
-            }
 
         </div>
 
     `;
 
-
-    resultsSection.style.display = "none";
-
-    detailsSection.classList.add("show");
-
-    detailsSection.scrollIntoView({
-        behavior: "smooth"
-    });
+    openModal("teamDetailModal");
 
 }
 
+function removeTeam(teamNo) {
 
-// ======================================
-// BACK TO TEAM LIST
-// ======================================
+    const team = getTeam(teamNo);
 
-document.getElementById("backBtn")
-    .addEventListener("click", () => {
+    if (!team) return;
 
-        detailsSection.classList.remove("show");
+    if (projects.some(project => project.teamNo === teamNo)) {
 
-        resultsSection.style.display = "block";
+        alert(
+            "This team has a submitted project. Review the project record before removing the team."
+        );
 
-        resultsSection.scrollIntoView({
-            behavior: "smooth"
-        });
+        return;
 
-    });
-
-
-// ======================================
-// PROFILE DROPDOWN
-// ======================================
-
-const profileTrigger =
-    document.getElementById("profileTrigger");
-
-const profileMenu =
-    document.getElementById("profileMenu");
-
-
-profileTrigger.addEventListener("click", () => {
-
-    profileMenu.classList.toggle("show");
-
-});
-
-
-document.addEventListener("click", event => {
-
-    if (!event.target.closest(".nav-right")) {
-        profileMenu.classList.remove("show");
     }
 
-});
+    if (confirm("Remove team " + team.name + "?")) {
 
+        teams = teams.filter(item => item.no !== teamNo);
 
-// ======================================
-// PROFILE INITIALS
-// ======================================
+        addNotification(
+            "Team " + team.name + " has been removed.",
+            "Team Management"
+        );
 
-function getInitials(name) {
-
-    return name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(word => word[0])
-        .join("")
-        .toUpperCase() || "SP";
-
-}
-
-
-// ======================================
-// UPDATE PROFILE DISPLAY
-// ======================================
-
-function updateProfileDisplay() {
-
-    const initials = getInitials(supervisor.name);
-
-    document.getElementById("navSupervisorName").textContent =
-        supervisor.name;
-
-    document.getElementById("profileDisplayName").textContent =
-        supervisor.name;
-
-    document.getElementById("profileDisplayDesignation").textContent =
-        supervisor.designation || "Not Added";
-
-    document.getElementById("profileDisplayDepartment").textContent =
-        supervisor.department || "Not Added";
-
-    document.getElementById("profileId").textContent =
-        supervisor.id;
-
-    document.getElementById("profileName").textContent =
-        supervisor.name;
-
-    document.getElementById("profileEmail").textContent =
-        supervisor.email;
-
-    document.getElementById("profileMobile").textContent =
-        supervisor.mobile || "Not Added";
-
-    document.getElementById("profileDesignation").textContent =
-        supervisor.designation || "Not Added";
-
-    document.getElementById("profileDepartment").textContent =
-        supervisor.department || "Not Added";
-
-    document.getElementById("profileInstitute").textContent =
-        supervisor.institute || "Not Added";
-
-    document.getElementById("profileJoining").textContent =
-        supervisor.joining || "Not Added";
-
-
-    const navAvatar =
-        document.getElementById("navAvatar");
-
-    const profilePhoto =
-        document.getElementById("profilePhoto");
-
-
-    if (supervisor.photo) {
-
-        const image = document.createElement("img");
-
-        image.src = supervisor.photo;
-        image.alt = "Supervisor Profile";
-
-        navAvatar.replaceChildren(image);
-
-        const profileImage = document.createElement("img");
-
-        profileImage.src = supervisor.photo;
-        profileImage.alt = "Supervisor Profile";
-
-        profilePhoto.replaceChildren(profileImage);
-
-    } else {
-
-        navAvatar.textContent = initials;
-
-        profilePhoto.textContent = initials;
+        renderAll();
 
     }
 
 }
 
 
-// ======================================
-// OPEN PROFILE PAGE
-// ======================================
+// =====================================
+// TEAM MEMBER MANAGEMENT
+// =====================================
 
-const dashboardView =
-    document.getElementById("dashboardView");
+function manageMembers(teamNo) {
 
-const profileSection =
-    document.getElementById("profileSection");
+    activeTeamNo = teamNo;
 
+    renderMemberManager();
 
-function openProfile() {
+    document.getElementById("addMemberForm").reset();
 
-    profileMenu.classList.remove("show");
-
-    dashboardView.classList.add("hidden");
-
-    profileSection.classList.add("show");
-
-    updateProfileDisplay();
-
-    document.getElementById("profileForm")
-        .classList.remove("show");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    openModal("memberModal");
 
 }
 
+function renderMemberManager() {
 
-document.getElementById("viewProfileBtn")
-    .addEventListener("click", openProfile);
+    const team = getTeam(activeTeamNo);
 
+    if (!team) return;
 
-// ======================================
-// BACK TO DASHBOARD
-// ======================================
+    document.getElementById("memberManager").innerHTML = `
 
-function backToDashboard() {
+        <div class="detail-box">
 
-    profileSection.classList.remove("show");
+            <h4>${escapeHTML(team.name)}</h4>
 
-    dashboardView.classList.remove("hidden");
+            ${team.members.map((member, index) => `
 
-    document.getElementById("profileForm")
-        .classList.remove("show");
+                <div class="member-manage-row">
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+                    <div>
+                        <strong>${escapeHTML(member.name)}</strong>
+
+                        <small style="display:block;color:#64748b;margin-top:4px">
+                            ${member.leader ? "Team Leader" : "Member"}
+                            · ${escapeHTML(member.branch || "Branch not added")}
+                            · Section ${escapeHTML(member.section || "-")}
+                        </small>
+                    </div>
+
+                    ${
+                        member.leader
+                        ? '<span style="font-size:12px;color:#15803d">Leader</span>'
+                        : `
+                            <button class="btn danger small-btn"
+                                onclick="removeMember(${index})">
+                                Remove
+                            </button>
+                        `
+                    }
+
+                </div>
+
+            `).join("")}
+
+        </div>
+
+    `;
 
 }
 
+document.getElementById("addMemberForm")
+    .addEventListener("submit", event => {
 
-document.getElementById("backDashboardBtn")
-    .addEventListener("click", backToDashboard);
+        event.preventDefault();
 
+        const team = getTeam(activeTeamNo);
 
-// ======================================
-// EDIT PROFILE
-// ======================================
+        if (!team) return;
 
-function openEditProfile() {
+        const name = document.getElementById("newMemberName")
+            .value.trim();
 
-    document.getElementById("editName").value =
-        supervisor.name;
+        team.members.push({
 
-    document.getElementById("editEmail").value =
-        supervisor.email;
+            name,
+            branch: document.getElementById("newMemberBranch").value.trim(),
+            section: document.getElementById("newMemberSection").value.trim(),
+            leader: false
 
-    document.getElementById("editMobile").value =
-        supervisor.mobile;
-
-    document.getElementById("editDesignation").value =
-        supervisor.designation;
-
-    document.getElementById("editDepartment").value =
-        supervisor.department;
-
-    document.getElementById("editInstitute").value =
-        supervisor.institute;
-
-    document.getElementById("editJoining").value =
-        supervisor.joining;
-
-    document.getElementById("editSupervisorId").value =
-        supervisor.id;
-
-    document.getElementById("editPhoto").value = "";
-
-    document.getElementById("profileForm")
-        .classList.add("show");
-
-    document.getElementById("profileForm")
-        .scrollIntoView({
-            behavior: "smooth"
         });
 
-}
+        addNotification(
+            name + " has been added to team " + team.name + ".",
+            "Team Management"
+        );
 
+        event.target.reset();
 
-document.getElementById("editProfileBtn")
-    .addEventListener("click", openEditProfile);
-
-
-// ======================================
-// SAVE PROFILE CHANGES
-// ======================================
-
-document.getElementById("profileForm")
-    .addEventListener("submit", event => {
-
-        event.preventDefault();
-
-        const name =
-            document.getElementById("editName").value.trim();
-
-        const email =
-            document.getElementById("editEmail").value.trim();
-
-        const mobile =
-            document.getElementById("editMobile").value.trim();
-
-        const designation =
-            document.getElementById("editDesignation").value.trim();
-
-        const department =
-            document.getElementById("editDepartment").value.trim();
-
-        const institute =
-            document.getElementById("editInstitute").value.trim();
-
-        const joining =
-            document.getElementById("editJoining").value;
-
-        const photoFile =
-            document.getElementById("editPhoto").files[0];
-
-
-        if (photoFile) {
-
-            if (!photoFile.type.startsWith("image/")) {
-                alert("Please select a valid image.");
-                return;
-            }
-
-            if (photoFile.size > 2 * 1024 * 1024) {
-                alert("Profile photo must be smaller than 2 MB.");
-                return;
-            }
-
-        }
-
-
-        function saveProfile(photo) {
-
-            supervisor.name = name;
-            supervisor.email = email;
-            supervisor.mobile = mobile;
-            supervisor.designation = designation;
-            supervisor.department = department;
-            supervisor.institute = institute;
-            supervisor.joining = joining;
-
-            if (photo) {
-                supervisor.photo = photo;
-            }
-
-            updateProfileDisplay();
-
-            document.getElementById("profileForm")
-                .classList.remove("show");
-
-            alert("Profile updated successfully!");
-
-        }
-
-
-        if (photoFile) {
-
-            const reader = new FileReader();
-
-            reader.onload = () => {
-                saveProfile(reader.result);
-            };
-
-            reader.onerror = () => {
-                alert("Unable to read the selected image.");
-            };
-
-            reader.readAsDataURL(photoFile);
-
-        } else {
-
-            saveProfile(null);
-
-        }
+        renderMemberManager();
+        renderAll();
 
     });
 
+function removeMember(index) {
 
-// ======================================
-// CANCEL PROFILE EDIT
-// ======================================
+    const team = getTeam(activeTeamNo);
 
-document.getElementById("cancelProfileEdit")
-    .addEventListener("click", () => {
+    if (!team) return;
 
-        document.getElementById("profileForm")
-            .classList.remove("show");
+    if (team.members[index]?.leader) {
+        alert("Team leader cannot be removed here.");
+        return;
+    }
 
-    });
+    const memberName = team.members[index].name;
 
+    if (confirm("Remove " + memberName + " from this team?")) {
 
-// ======================================
-// LOGIN SCREEN
-// ======================================
+        team.members.splice(index, 1);
 
-function openLoginScreen() {
+        addNotification(
+            memberName + " has been removed from team " + team.name + ".",
+            "Team Management"
+        );
 
-    profileMenu.classList.remove("show");
+        renderMemberManager();
+        renderAll();
 
-    document.getElementById("app")
-        .classList.add("hidden");
-
-    document.getElementById("loginScreen")
-        .classList.add("show");
+    }
 
 }
 
 
-document.getElementById("loginForm")
-    .addEventListener("submit", event => {
+// =====================================
+// PROJECTS - VIEW ONLY
+// =====================================
 
-        event.preventDefault();
+function renderProjects() {
 
-        const email =
-            document.getElementById("loginEmail").value.trim();
+    const search = document.getElementById("projectSearch")
+        .value.toLowerCase();
 
-        const password =
-            document.getElementById("loginPassword").value;
+    const status = document.getElementById("projectStatusFilter").value;
 
-        if (!email || !password) {
-            alert("Please enter email and password.");
-            return;
-        }
+    const filtered = projects.filter(project => {
 
-        // Demo login only.
-        // Real authentication requires backend verification.
+        const team = getTeam(project.teamNo);
 
-        supervisor.email = email;
+        const matchesSearch =
+            project.name.toLowerCase().includes(search) ||
+            project.teamNo.toLowerCase().includes(search) ||
+            (team?.name || "").toLowerCase().includes(search);
 
-        document.getElementById("loginScreen")
-            .classList.remove("show");
+        const matchesStatus =
+            !status || project.status === status;
 
-        document.getElementById("app")
-            .classList.remove("hidden");
-
-        updateProfileDisplay();
-
-        backToDashboard();
-
-        alert("Login successful!");
+        return matchesSearch && matchesStatus;
 
     });
 
+    document.getElementById("projectTable").innerHTML =
+        filtered.map(project => {
 
-// ======================================
-// LOGOUT
-// ======================================
+            const team = getTeam(project.teamNo);
 
-function logoutSupervisor() {
+            return `
 
-    const confirmLogout = confirm(
-        "Are you sure you want to logout?"
+                <tr>
+
+                    <td>${escapeHTML(project.name)}</td>
+                    <td>${escapeHTML(team?.name || project.teamNo)}</td>
+                    <td>${escapeHTML(team?.leader || "Not Added")}</td>
+                    <td>${escapeHTML(project.status)}</td>
+                    <td>${escapeHTML(project.technologies.join(", "))}</td>
+
+                    <td>
+                        <button class="btn primary small-btn"
+                            onclick="viewProject('${project.id}')">
+                            View Details
+                        </button>
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+    document.getElementById("projectEmpty").style.display =
+        filtered.length ? "none" : "block";
+
+}
+
+document.getElementById("projectSearch")
+    .addEventListener("input", renderProjects);
+
+document.getElementById("projectStatusFilter")
+    .addEventListener("change", renderProjects);
+
+function viewProject(projectId) {
+
+    const project = projects.find(item => item.id === projectId);
+
+    if (!project) return;
+
+    const team = getTeam(project.teamNo);
+
+    const technologyTags = project.technologies.map(technology => `
+        <span class="tag">${escapeHTML(technology)}</span>
+    `).join("");
+
+    const fileRows = project.files.map(file => `
+        <div class="file-row">
+            <span>📄 ${escapeHTML(file)}</span>
+            <span style="color:#64748b">Uploaded file</span>
+        </div>
+    `).join("");
+
+    document.getElementById("projectDetails").innerHTML = `
+
+        <div class="detail-box">
+
+            <h4>Project Information</h4>
+
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <small>Project ID</small>
+                    <strong>${escapeHTML(project.id)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Project Name</small>
+                    <strong>${escapeHTML(project.name)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Team Name</small>
+                    <strong>${escapeHTML(team?.name || project.teamNo)}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Team Leader</small>
+                    <strong>${escapeHTML(team?.leader || "Not Added")}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Project Status</small>
+                    <strong>${escapeHTML(project.status)}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="detail-box">
+
+            <h4>Project Description</h4>
+
+            <p style="font-size:14px;line-height:1.7">
+                ${escapeHTML(project.description)}
+            </p>
+
+        </div>
+
+        <div class="detail-box">
+
+            <h4>Technologies Used</h4>
+
+            ${technologyTags}
+
+        </div>
+
+        <div class="detail-box">
+
+            <h4>Uploaded Code Files</h4>
+
+            ${project.files.length
+                ? fileRows
+                : "No code files uploaded."}
+
+        </div>
+
+        <div class="detail-box">
+
+            <h4>Project Repository</h4>
+
+            ${
+                project.link
+                ? `
+                    <a href="${escapeHTML(project.link)}"
+                        target="_blank" rel="noopener noreferrer">
+                        Open Project Link ↗
+                    </a>
+                `
+                : "No project link provided."
+            }
+
+        </div>
+
+        <p style="font-size:12px;color:#64748b;margin-top:12px">
+            Project information is view-only for Admin.
+        </p>
+
+    `;
+
+    openModal("projectDetailModal");
+
+}
+
+
+// =====================================
+// DEPARTMENT INFORMATION
+// =====================================
+
+function renderDepartments() {
+
+    document.getElementById("departmentTable").innerHTML =
+        departments.map(department => {
+
+            const supervisorCount = supervisors.filter(
+                supervisor => supervisor.department === department
+            ).length;
+
+            const teamCount = teams.filter(
+                team => team.department === department
+            ).length;
+
+            return `
+
+                <tr>
+
+                    <td>${escapeHTML(department)}</td>
+
+                    <td>${supervisorCount}</td>
+
+                    <td>${teamCount}</td>
+
+                    <td>
+                        <button class="btn primary small-btn"
+                            onclick="viewDepartment('${department}')">
+                            View
+                        </button>
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+}
+
+function viewDepartment(department) {
+
+    const departmentSupervisors = supervisors.filter(
+        supervisor => supervisor.department === department
     );
 
-    if (!confirmLogout) return;
+    const departmentTeams = teams.filter(
+        team => team.department === department
+    );
 
-    profileMenu.classList.remove("show");
-
-    openLoginScreen();
+    alert(
+        "Department: " + department +
+        "\nSupervisors: " + departmentSupervisors.length +
+        "\nTeams: " + departmentTeams.length
+    );
 
 }
 
 
-document.getElementById("logoutBtn")
-    .addEventListener("click", logoutSupervisor);
+// =====================================
+// RENDER ALL
+// =====================================
+
+function renderAll() {
+
+    populateDepartmentDropdowns();
+
+    renderStats();
+
+    renderSupervisors();
+
+    renderTeams();
+
+    renderProjects();
+
+    renderDepartments();
+
+    renderAdminProfile();
+
+    renderNotifications();
+
+}
 
 
-// ======================================
-// INITIALIZATION
-// ======================================
+// =====================================
+// INITIALIZE
+// =====================================
 
-updateProfileDisplay();
-
-renderTeams(teams);
+renderAll();
 
 </script>
+
+<footer>
+    © 2026 ProjectSum. All Rights Reserved.
+</footer>
 
 </body>
 </html>
